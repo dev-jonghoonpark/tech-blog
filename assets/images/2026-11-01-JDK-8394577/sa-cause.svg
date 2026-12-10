@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#d64545"/>
+  </marker>
+</defs>
+<rect width="800" height="400" fill="#ffffff"/>
+
+<!-- panel titles -->
+<text x="185" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">대상 JVM (HotSpot, C++)</text>
+<text x="185" y="55" text-anchor="middle" font-size="13" fill="#555">멈춘 프로세스 또는 코어 파일</text>
+<text x="605" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">SA (Java)</text>
+<text x="605" y="55" text-anchor="middle" font-size="13" fill="#555">sun.jvm.hotspot.code.Location</text>
+
+<g fill="#f9fafb" stroke="#dfe4ea" stroke-width="1.2">
+  <rect x="20" y="70" width="330" height="310" rx="10"/>
+  <rect x="440" y="70" width="340" height="310" rx="10"/>
+</g>
+
+<!-- left: vmStructs table -->
+<text x="40" y="98" font-size="13" font-weight="700" fill="#222">① vmStructs 표</text>
+<rect x="40" y="108" width="290" height="148" rx="6" fill="#ffffff" stroke="#c9d1da"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#222">
+  <text x="56" y="132">Location::normal</text>
+  <text x="56" y="152">Location::oop</text>
+  <text x="56" y="172">Location::narrowoop</text>
+  <text x="56" y="192">…</text>
+  <text x="56" y="212">Location::invalid</text>
+</g>
+<rect x="48" y="222" width="274" height="26" rx="4" fill="#fdecec" stroke="#d64545" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="56" y="240" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#b83232" font-weight="700">Location::vector  ← 없음</text>
+
+<!-- left: debug info -->
+<text x="40" y="290" font-size="13" font-weight="700" fill="#222">nmethod 디버그 정보</text>
+<rect x="40" y="300" width="290" height="60" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+<text x="56" y="324" font-size="12" fill="#b8601f">IntVector128의 payload 위치</text>
+<text x="56" y="346" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#b8601f">Value 7  (type = 7)</text>
+
+<!-- right: constants read from table -->
+<text x="460" y="98" font-size="13" font-weight="700" fill="#222">표에서 읽은 TYPE_* 상수</text>
+<rect x="460" y="108" width="300" height="52" rx="6" fill="#ffffff" stroke="#c9d1da"/>
+<text x="474" y="130" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#222">TYPE_NORMAL, TYPE_OOP, … TYPE_INVALID</text>
+<text x="474" y="150" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#b83232" font-weight="700">TYPE_VECTOR 없음</text>
+
+<!-- right: Type class -->
+<text x="460" y="186" font-size="13" font-weight="700" fill="#222">② Type 클래스</text>
+<rect x="460" y="196" width="300" height="52" rx="6" fill="#ffffff" stroke="#c9d1da"/>
+<text x="474" y="218" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#222">NORMAL, OOP, NARROWOOP, … INVALID</text>
+<text x="474" y="238" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#b83232" font-weight="700">VECTOR 없음</text>
+
+<!-- right: getType -->
+<text x="460" y="290" font-size="13" font-weight="700" fill="#222">getType()</text>
+<rect x="460" y="300" width="300" height="60" rx="6" fill="#fdecec" stroke="#d64545" stroke-width="1.6"/>
+<text x="474" y="322" font-size="12" fill="#b83232">7과 같은 TYPE_* 가 없어 마지막 else로</text>
+<text x="474" y="346" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#b83232">RuntimeException: should not reach here</text>
+
+<!-- arrows -->
+<path d="M330,134 L456,134" fill="none" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="393" y="126" text-anchor="middle" font-size="11" fill="#777">상수 값 읽기</text>
+<path d="M330,330 L456,330" fill="none" stroke="#d64545" stroke-width="1.6" marker-end="url(#arr-red)"/>
+<text x="393" y="322" text-anchor="middle" font-size="11" fill="#b83232">메모리 직접 읽기</text>
+</svg>

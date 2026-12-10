@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+</defs>
+<rect width="800" height="400" fill="#ffffff"/>
+
+<!-- titles -->
+<text x="200" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">SIMD가 된 경우</text>
+<text x="200" y="55" text-anchor="middle" font-size="13" fill="#555">스칼라 치환, 힙 객체 없음</text>
+<text x="600" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">SIMD가 안 된 경우</text>
+<text x="600" y="55" text-anchor="middle" font-size="13" fill="#555">박싱된 객체가 힙에 있음</text>
+<line x1="400" y1="22" x2="400" y2="350" stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <!-- LEFT -->
+  <rect x="110" y="74" width="180" height="40" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="200" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#222">지역 변수 v</text>
+  <line x1="200" y1="114" x2="200" y2="138" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="60" y="142" width="280" height="102" rx="6" fill="#ffffff" stroke="#c9d1da"/>
+  <text x="76" y="166" font-size="13" font-weight="700" fill="#222">ObjectValue</text>
+  <text x="76" y="190" font-size="12" fill="#555">klass   = IntVector128 mirror</text>
+  <rect x="70" y="202" width="260" height="30" rx="4" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="80" y="222" font-size="12" font-weight="700" fill="#b8601f">payload = Location(vector)</text>
+  <line x1="200" y1="244" x2="200" y2="268" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="112" y="272" width="44" height="38" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+    <rect x="156" y="272" width="44" height="38" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+    <rect x="200" y="272" width="44" height="38" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+    <rect x="244" y="272" width="44" height="38" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+    <text x="134" y="297" fill="#b8601f">0</text>
+    <text x="178" y="297" fill="#b8601f">1</text>
+    <text x="222" y="297" fill="#b8601f">2</text>
+    <text x="266" y="297" fill="#b8601f">3</text>
+  </g>
+
+  <!-- RIGHT -->
+  <rect x="510" y="74" width="180" height="40" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="600" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#222">지역 변수 v</text>
+  <line x1="600" y1="114" x2="600" y2="138" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="460" y="142" width="280" height="40" rx="6" fill="#ffffff" stroke="#c9d1da"/>
+  <text x="600" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="#222">Location(OOP) → 힙 주소</text>
+  <line x1="600" y1="182" x2="600" y2="200" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <rect x="460" y="204" width="280" height="40" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="600" y="229" text-anchor="middle" font-size="13" font-weight="700" fill="#222">IntVector128 객체</text>
+  <line x1="600" y1="244" x2="600" y2="268" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="610" y="261" font-size="11" fill="#777">payload</text>
+
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <rect x="512" y="272" width="44" height="38" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+    <rect x="556" y="272" width="44" height="38" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+    <rect x="600" y="272" width="44" height="38" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+    <rect x="644" y="272" width="44" height="38" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+    <text x="534" y="297" fill="#222">0</text>
+    <text x="578" y="297" fill="#222">1</text>
+    <text x="622" y="297" fill="#222">2</text>
+    <text x="666" y="297" fill="#222">3</text>
+  </g>
+</g>
+
+<text x="200" y="332" text-anchor="middle" font-size="12" fill="#777">SIMD 값 (스택 또는 레지스터)</text>
+<text x="600" y="332" text-anchor="middle" font-size="12" fill="#777">int[] (힙)</text>
+
+<text x="400" y="380" text-anchor="middle" font-size="13" fill="#444">어느 쪽이든 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">checkpoint()</tspan> 시점의 지역 변수로 보인다.</text>
+</svg>

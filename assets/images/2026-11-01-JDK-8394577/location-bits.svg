@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="300" fill="#ffffff"/>
+
+<!-- bit indices -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#777">
+  <text x="64" y="34">31</text>
+  <text x="494" y="34" text-anchor="end">5</text>
+  <text x="540" y="34" text-anchor="middle">4</text>
+  <text x="586" y="34">3</text>
+  <text x="734" y="34" text-anchor="end">0</text>
+</g>
+
+<!-- layout bar -->
+<rect x="60" y="42" width="440" height="48" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+<rect x="500" y="42" width="80" height="48" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+<rect x="580" y="42" width="160" height="48" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6"/>
+<g text-anchor="middle" font-size="15" font-weight="700">
+  <text x="280" y="72" fill="#222">Offset <tspan font-size="12" font-weight="400" fill="#777">(27비트)</tspan></text>
+  <text x="540" y="72" fill="#222">Where</text>
+  <text x="660" y="72" fill="#b8601f">Type <tspan font-size="12" font-weight="400">(4비트)</tspan></text>
+</g>
+
+<!-- descriptions -->
+<g text-anchor="middle" font-size="12" fill="#555">
+  <text x="280" y="112">스택이면 슬롯 오프셋, 레지스터면 레지스터 번호</text>
+  <text x="540" y="112">0: 스택</text>
+  <text x="540" y="128">1: 레지스터</text>
+  <text x="660" y="112">normal(1), oop(2), …</text>
+  <text x="660" y="128">dbl(6), <tspan fill="#b8601f" font-weight="700">vector(7)</tspan>, …</text>
+</g>
+
+<line x1="40" y1="152" x2="760" y2="152" stroke="#eef1f4" stroke-width="1"/>
+
+<!-- example -->
+<text x="60" y="184" font-size="14" font-weight="700" fill="#222">예: 디버그 정보의 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">Value 7</tspan> = <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">0b0…0_0_0111</tspan></text>
+
+<rect x="60" y="198" width="440" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+<rect x="500" y="198" width="80" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+<rect x="580" y="198" width="160" height="44" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6"/>
+<g text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">
+  <text x="280" y="226" fill="#222">000…000</text>
+  <text x="540" y="226" fill="#222">0</text>
+  <text x="660" y="226" fill="#b8601f">0111</text>
+</g>
+<g text-anchor="middle" font-size="13" fill="#555">
+  <text x="280" y="266">오프셋 0</text>
+  <text x="540" y="266">스택</text>
+  <text x="660" y="266" fill="#b8601f" font-weight="700">7 = vector</text>
+</g>
+<text x="400" y="290" text-anchor="middle" font-size="12" fill="#777">→ 출력의 stack[0]과 같은 위치</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+</defs>
+<rect width="800" height="330" fill="#ffffff"/>
+
+<!-- column titles -->
+<g text-anchor="middle">
+  <text x="130" y="34" font-size="16" font-weight="700" fill="#222">① C2 코드 실행 중</text>
+  <text x="130" y="55" font-size="13" fill="#555">값은 레지스터에만 있다</text>
+  <text x="400" y="34" font-size="16" font-weight="700" fill="#222">② safepoint 디버그 정보</text>
+  <text x="400" y="55" font-size="13" fill="#555">어디에 있는지만 적어 둔다</text>
+  <text x="670" y="34" font-size="16" font-weight="700" fill="#222">③ 역최적화 시 재구성</text>
+  <text x="670" y="55" font-size="13" fill="#555">인터프리터가 쓸 진짜 객체</text>
+</g>
+
+<!-- panels -->
+<g fill="#f9fafb" stroke="#dfe4ea" stroke-width="1.2">
+  <rect x="20" y="72" width="220" height="186" rx="10"/>
+  <rect x="290" y="72" width="220" height="186" rx="10"/>
+  <rect x="560" y="72" width="220" height="186" rx="10"/>
+</g>
+
+<!-- ① register -->
+<text x="42" y="102" font-size="13" font-weight="600" fill="#555">SIMD 레지스터</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+  <rect x="42" y="114" width="44" height="40" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <rect x="86" y="114" width="44" height="40" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <rect x="130" y="114" width="44" height="40" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <rect x="174" y="114" width="44" height="40" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="64" y="140" fill="#b8601f">1</text>
+  <text x="108" y="140" fill="#b8601f">2</text>
+  <text x="152" y="140" fill="#b8601f">3</text>
+  <text x="196" y="140" fill="#b8601f">4</text>
+</g>
+<text x="42" y="186" font-size="13" font-weight="600" fill="#555">힙</text>
+<rect x="42" y="196" width="176" height="40" rx="5" fill="none" stroke="#b5bec8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="130" y="221" text-anchor="middle" font-size="13" fill="#888">IntVector 객체 없음</text>
+
+<!-- ② debug info -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="312" y="104" font-size="13" font-weight="700" fill="#222">va: IntVector128</text>
+</g>
+<text x="312" y="124" font-size="12" fill="#777">스칼라 치환 (객체는 만들지 않음)</text>
+<rect x="312" y="140" width="176" height="96" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6"/>
+<text x="400" y="166" text-anchor="middle" font-size="12" fill="#b8601f">payload 필드의 위치</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle" fill="#b8601f" font-weight="700">
+  <text x="400" y="194" font-size="14">Location</text>
+  <text x="400" y="216" font-size="12">type = vector</text>
+</g>
+
+<!-- ③ heap object -->
+<text x="582" y="102" font-size="13" font-weight="600" fill="#555">힙</text>
+<rect x="582" y="112" width="176" height="36" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+<text x="670" y="135" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#222">IntVector128</text>
+<line x1="670" y1="148" x2="670" y2="170" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="680" y="164" font-size="11" fill="#777">payload</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+  <rect x="582" y="174" width="44" height="40" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="626" y="174" width="44" height="40" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="670" y="174" width="44" height="40" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="714" y="174" width="44" height="40" rx="5" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="604" y="200" fill="#222">1</text>
+  <text x="648" y="200" fill="#222">2</text>
+  <text x="692" y="200" fill="#222">3</text>
+  <text x="736" y="200" fill="#222">4</text>
+</g>
+<text x="670" y="238" text-anchor="middle" font-size="12" fill="#777">int[] 로 복사</text>
+
+<!-- arrows between stages -->
+<line x1="244" y1="165" x2="286" y2="165" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="514" y1="165" x2="556" y2="165" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- footer -->
+<text x="400" y="290" text-anchor="middle" font-size="13" fill="#444">③에서는 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">VectorSupport::allocate_vector</tspan>가 ②의 위치를 보고 레지스터 값을 payload로 복사한다.</text>
+<text x="400" y="312" text-anchor="middle" font-size="13" fill="#444">SA가 해석하지 못한 것이 바로 ②의 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#b8601f" font-weight="700">Location(vector)</tspan>다.</text>
+</svg>
