@@ -9,3 +9,5 @@ _site
 /*.jpg
 /*.jar
 _workspace
+.claude
+.playwright-mcp

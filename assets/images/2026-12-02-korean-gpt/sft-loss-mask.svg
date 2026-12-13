@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 230" width="800" height="230" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="230" fill="#ffffff"/>
+<text x="25" y="34" font-size="14" font-weight="700" fill="#222">예제 하나 = 최대 512토큰</text>
+<rect x="25" y="60" width="91" height="46" rx="6" fill="#eef1f5" stroke="#c5ccd6"/>
+<text x="70.5" y="88" text-anchor="middle" font-size="13" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">### 사용자:</text>
+<text x="70.5" y="130" text-anchor="middle" font-size="12.5" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">-1</text>
+<rect x="120" y="60" width="166" height="46" rx="6" fill="#eef1f5" stroke="#c5ccd6"/>
+<text x="203.0" y="88" text-anchor="middle" font-size="13" fill="#666" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">{질문}</text>
+<text x="203.0" y="130" text-anchor="middle" font-size="12.5" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">-1</text>
+<rect x="290" y="60" width="71" height="46" rx="6" fill="#eef1f5" stroke="#c5ccd6"/>
+<text x="325.5" y="88" text-anchor="middle" font-size="13" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">### AI:</text>
+<text x="325.5" y="130" text-anchor="middle" font-size="12.5" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">-1</text>
+<rect x="365" y="60" width="206" height="46" rx="6" fill="#2f6fde" stroke="#2f6fde"/>
+<text x="468.0" y="88" text-anchor="middle" font-size="13" fill="#fff" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">{답변}</text>
+<text x="468.0" y="130" text-anchor="middle" font-size="12.5" fill="#2f6fde" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">loss 계산</text>
+<rect x="575" y="60" width="42" height="46" rx="6" fill="#2f6fde" stroke="#2f6fde"/>
+<text x="596.0" y="88" text-anchor="middle" font-size="13" fill="#fff" font-family="SFMono-Regular, Menlo, Consolas, monospace">EOS</text>
+<text x="596.0" y="130" text-anchor="middle" font-size="12.5" fill="#2f6fde" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">loss 계산</text>
+<rect x="621" y="60" width="150" height="46" rx="6" fill="#eef1f5" stroke="#c5ccd6"/>
+<text x="696.0" y="88" text-anchor="middle" font-size="13" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">EOS EOS … (패딩)</text>
+<text x="696.0" y="130" text-anchor="middle" font-size="12.5" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">-1</text>
+<text x="25" y="130" font-size="12" fill="#666" text-anchor="start" dy="0"></text>
+<text x="25" y="190" font-size="12.5" fill="#666">target이 -1인 자리는 cross_entropy(..., ignore_index=-1)에서 빠진다.</text>
+<text x="25" y="210" font-size="12.5" fill="#666">답변 끝의 첫 EOS는 배우고(멈추는 법), 패딩으로 채운 EOS는 배우지 않는다.</text>
+</svg>

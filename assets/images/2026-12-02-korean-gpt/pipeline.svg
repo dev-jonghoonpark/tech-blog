@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 190" width="800" height="190" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="190" fill="#ffffff"/>
+<rect x="16" y="40" width="132" height="120" rx="10" fill="#f6f8fb" stroke="#5a6b80" stroke-width="1.6"/>
+<rect x="16" y="40" width="132" height="34" rx="10" fill="#5a6b80"/>
+<rect x="16" y="64" width="132" height="10" fill="#5a6b80"/>
+<text x="82.0" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">데이터 수집</text>
+<text x="82.0" y="100" text-anchor="middle" font-size="12.5" fill="#222">12개 소스</text>
+<text x="82.0" y="122" text-anchor="middle" font-size="12.5" fill="#222">AI Hub · 모두의 말뭉치</text>
+<text x="82.0" y="144" text-anchor="middle" font-size="12.5" fill="#222">위키 · FineWeb-2</text>
+<path d="M152 100.0 h15" stroke="#666" stroke-width="1.6" fill="none"/>
+<path d="M165 95.0 l6 5 l-6 5" stroke="#666" stroke-width="1.6" fill="none"/>
+<rect x="175" y="40" width="132" height="120" rx="10" fill="#f6f8fb" stroke="#5a6b80" stroke-width="1.6"/>
+<rect x="175" y="40" width="132" height="34" rx="10" fill="#5a6b80"/>
+<rect x="175" y="64" width="132" height="10" fill="#5a6b80"/>
+<text x="241.0" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">정제</text>
+<text x="241.0" y="100" text-anchor="middle" font-size="12.5" fill="#222">NFC · 비식별 표시</text>
+<text x="241.0" y="122" text-anchor="middle" font-size="12.5" fill="#222">반복 축소 · 중복 제거</text>
+<text x="241.0" y="144" text-anchor="middle" font-size="12.5" fill="#222">15.2억 토큰</text>
+<path d="M311 100.0 h15" stroke="#666" stroke-width="1.6" fill="none"/>
+<path d="M324 95.0 l6 5 l-6 5" stroke="#666" stroke-width="1.6" fill="none"/>
+<rect x="334" y="40" width="132" height="120" rx="10" fill="#f6f8fb" stroke="#5a6b80" stroke-width="1.6"/>
+<rect x="334" y="40" width="132" height="34" rx="10" fill="#5a6b80"/>
+<rect x="334" y="64" width="132" height="10" fill="#5a6b80"/>
+<text x="400.0" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">토크나이저</text>
+<text x="400.0" y="100" text-anchor="middle" font-size="12.5" fill="#222">SentencePiece BPE</text>
+<text x="400.0" y="122" text-anchor="middle" font-size="12.5" fill="#222">어휘 24,000개</text>
+<text x="400.0" y="144" text-anchor="middle" font-size="12.5" fill="#222">표본 2억 자</text>
+<path d="M470 100.0 h15" stroke="#666" stroke-width="1.6" fill="none"/>
+<path d="M483 95.0 l6 5 l-6 5" stroke="#666" stroke-width="1.6" fill="none"/>
+<rect x="493" y="40" width="132" height="120" rx="10" fill="#f6f8fb" stroke="#2f6fde" stroke-width="1.6"/>
+<rect x="493" y="40" width="132" height="34" rx="10" fill="#2f6fde"/>
+<rect x="493" y="64" width="132" height="10" fill="#2f6fde"/>
+<text x="559.0" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">사전학습</text>
+<text x="559.0" y="100" text-anchor="middle" font-size="12.5" fill="#222">37.5M 파라미터</text>
+<text x="559.0" y="122" text-anchor="middle" font-size="12.5" fill="#222">92,700 step</text>
+<text x="559.0" y="144" text-anchor="middle" font-size="12.5" fill="#222">약 1 epoch</text>
+<path d="M629 100.0 h15" stroke="#666" stroke-width="1.6" fill="none"/>
+<path d="M642 95.0 l6 5 l-6 5" stroke="#666" stroke-width="1.6" fill="none"/>
+<rect x="652" y="40" width="132" height="120" rx="10" fill="#f6f8fb" stroke="#2f6fde" stroke-width="1.6"/>
+<rect x="652" y="40" width="132" height="34" rx="10" fill="#2f6fde"/>
+<rect x="652" y="64" width="132" height="10" fill="#2f6fde"/>
+<text x="718.0" y="63" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">SFT</text>
+<text x="718.0" y="100" text-anchor="middle" font-size="12.5" fill="#222">13.2만 개 예제</text>
+<text x="718.0" y="122" text-anchor="middle" font-size="12.5" fill="#222">답변·EOS만 loss</text>
+<text x="718.0" y="144" text-anchor="middle" font-size="12.5" fill="#222">약 2시간</text>
+<text x="16" y="24" font-size="13" fill="#666">1단계: 데이터 준비</text>
+<text x="493" y="24" font-size="13" fill="#2f6fde">2~3단계: 학습</text>
+<text x="400.0" y="182" text-anchor="middle" font-size="12" fill="#666">시간은 대부분 왼쪽 세 칸(데이터 준비)에 들어갔다</text>
+</svg>

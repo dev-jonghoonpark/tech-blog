@@ -30,6 +30,8 @@ POSTS = [
      "스터디-데이터베이스", "#1d3f4a", "#0c1f26"),
     ("muse", "Muse Code", "PR 코드리뷰 액션 교체기", "Claude Opus 5 → Muse Spark 1.3 · 리뷰 1회 15원",
      "GitHub Actions", "#2b2f6b", "#12142e"),
+    ("kogpt", "한국어 GPT", "처음부터 만들기: 사전학습부터 SFT까지", "37M 파라미터 · 15억 토큰 · nanoGPT · MPS",
+     "LLM", "#4a2f1d", "#1f130b"),
 ]
 
 # 큰제목이 길면 h1 폰트를 줄인다
