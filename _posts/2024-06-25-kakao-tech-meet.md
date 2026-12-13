@@ -6,7 +6,7 @@ description: "Kakao Tech Meet에서 발표된 스팸 처리 전략을 다룬 리
   \ Vision Transformer, Swin 등의 모델을 통한 성능 개선 시도와 함께, active learning 및 데이터 증강을 통한\
   \ 라벨링 전략이 포함되어 있습니다. 또한, LLM을 활용해 스팸 분류 결과와 사유를 운영자에게 제공하는 방법도 논의되었습니다."
 categories:
-- "스터디-AI"
+- "AI"
 - "행사"
 tags:
 - "Kakao"

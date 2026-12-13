@@ -3,6 +3,7 @@ layout: "post"
 title: "PyTorch Day Korea 2026 참여 기록"
 description: "2026년 11월 21일 서울에서 열린 PyTorch Day Korea 2026 오후 세션 다섯 개를 정리했다. PyTorch만으로 로컬 추론 엔진 만들기, INT4 양자화와 vLLM 서빙, 온디바이스 모델의 웹 검색 판단, Ray 기반 KV-aware 라우팅, LLM·MoE·VLM 학습 메모리 최적화를 다룬다."
 categories:
+  - "AI"
   - "행사"
 tags:
   - "PyTorch"

@@ -3,6 +3,7 @@ layout: "post"
 title: "PyTorch Korea Deep Dive 참여 기록"
 description: "2026년 11월 22일 PyTorch Korea Deep Dive에서 들은 세션을 정리했다. LibTorch Stable ABI로 C++ 확장을 한 번만 빌드하는 방법, CUDA Graph를 동적 shape에서 재사용하고 메모리 플래닝으로 학습 메모리를 줄이는 방법, Attention Gym과 warpdrive로 attention 커널을 빠르게 만들어 가는 방식, 학습 스텝 전체를 그래프로 캡처해 최적화하는 TorchTitan GraphTrainer, 그리고 Google TPU에서 메가커널로 Kimi K3를 서빙하는 vLLM TorchTPU를 다룬다."
 categories:
+  - "AI"
   - "행사"
 tags:
   - "PyTorch"

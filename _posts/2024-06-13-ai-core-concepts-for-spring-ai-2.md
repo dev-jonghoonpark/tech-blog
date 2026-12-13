@@ -7,7 +7,7 @@ description: "Spring AI 사용을 위한 핵심 AI 개념을 다룬 글로, 토�
   며, 함수 호출은 외부 API와의 연결을 통해 실시간 데이터를 제공하는 기능입니다. AI 응답의 정확성과 유용성을 평가하기 위한 방법도 제시됩니\
   다."
 categories:
-- "스터디-AI"
+- "AI"
 tags:
 - "AI"
 - "Gen AI"

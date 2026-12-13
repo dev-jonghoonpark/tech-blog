@@ -9,7 +9,7 @@ description: "K-DEVCON LA에서 열린 온라인 세미나 '유월엔 랭체인'
 categories:
 - "행사"
 - "커뮤니티"
-- "스터디-AI"
+- "AI"
 tags:
 - "devcon"
 - "LangChain"
