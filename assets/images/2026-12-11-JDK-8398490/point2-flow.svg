@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 448" width="800" height="448" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="448" fill="#ffffff"/>
+<defs><marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker><marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c92a2a"/></marker></defs>
+<text x="400" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">2번 지점: x &lt; 0, 유한 (PACKET_32 근처)</text>
+<text x="185.0" y="58" text-anchor="middle" font-size="12" fill="#555">y의 지수 e</text>
+<line x1="185.0" y1="62" x2="185.0" y2="68" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<rect x="60" y="70" width="250" height="54" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="185.0" y="93" text-anchor="middle" font-size="14" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &gt; 1075(2⁵²) ?</text>
+<text x="185.0" y="112" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">cmpl(rdx, 17200) · above</text>
+<rect x="400" y="70" width="340" height="54" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="416" y="102.0" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">PACKET_35</text>
+<text x="512" y="102.0" font-size="12.5" fill="#333">짝수</text>
+<line x1="310" y1="97.0" x2="398" y2="97.0" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="324" y="89.0" font-size="11" fill="#868e96">예</text>
+<line x1="185.0" y1="124" x2="185.0" y2="154" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="193.0" y="141" font-size="11" fill="#868e96">아니오</text>
+<rect x="60" y="156" width="250" height="54" rx="8" fill="#ebfbee" stroke="#40c057" stroke-width="1.8"/>
+<text x="185.0" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#2b8a3e" font-family="SFMono-Regular, Menlo, Consolas, monospace">e ≥ 1074(2⁵¹) ?</text>
+<text x="185.0" y="198" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">cmpl(rdx, 17184) · aboveEqual</text>
+<rect x="400" y="156" width="340" height="54" rx="8" fill="#ffffff" stroke="#40c057" stroke-width="1.3"/>
+<text x="416" y="188.0" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">PACKET_32</text>
+<text x="512" y="188.0" font-size="12.5" fill="#333">1074(2⁵¹)는 bit 0·1, 1075(2⁵²)는 bit 0</text>
+<line x1="310" y1="183.0" x2="398" y2="183.0" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="324" y="175.0" font-size="11" fill="#868e96">예</text>
+<line x1="185.0" y1="210" x2="185.0" y2="240" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="193.0" y="227" font-size="11" fill="#868e96">아니오</text>
+<rect x="60" y="242" width="250" height="54" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="185.0" y="265" text-anchor="middle" font-size="14" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &lt; 1023(2⁰) ?</text>
+<text x="185.0" y="284" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">cmpl(rdx, 16368) · below</text>
+<rect x="400" y="242" width="340" height="54" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="416" y="274.0" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">PACKET_34</text>
+<text x="512" y="274.0" font-size="12.5" fill="#333">정수 아님</text>
+<line x1="310" y1="269.0" x2="398" y2="269.0" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="324" y="261.0" font-size="11" fill="#868e96">예</text>
+<line x1="185.0" y1="296" x2="185.0" y2="336" stroke="#868e96" stroke-width="1.6" marker-end="url(#mg)"/>
+<text x="193.0" y="313" font-size="11" fill="#868e96">아니오</text>
+<rect x="60" y="338" width="250" height="64" rx="8" fill="#ebfbee" stroke="#40c057" stroke-width="1.8"/>
+<text x="185.0" y="362" text-anchor="middle" font-size="14" font-weight="700" fill="#222">1.5·2⁵² 트릭</text>
+<text x="185.0" y="382" text-anchor="middle" font-size="12" fill="#333">e = 1023(2⁰) ~ 1073(2⁵⁰)만 도착</text>
+<text x="185.0" y="397" text-anchor="middle" font-size="12" font-weight="700" fill="#2b8a3e">트릭이 안전한 범위</text>
+<text x="400" y="434" text-anchor="middle" font-size="12" fill="#555">괄호 안은 그 지수가 나타내는 크기. 예: 1075(2⁵²)는 |y|가 2⁵² 이상 2⁵³ 미만</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="400" fill="#ffffff"/>
+<text x="400" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">0x4338000000000000을 비트로 풀면</text>
+<text x="108" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">4</text>
+<path d="M44,90 L44,96 L172,96 L172,90" fill="none" stroke="#868e96" stroke-width="1.2"/>
+<text x="244" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">3</text>
+<path d="M180,90 L180,96 L308,96 L308,90" fill="none" stroke="#868e96" stroke-width="1.2"/>
+<text x="380" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">3</text>
+<path d="M316,90 L316,96 L444,96 L444,90" fill="none" stroke="#868e96" stroke-width="1.2"/>
+<text x="516" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">8</text>
+<path d="M452,90 L452,96 L580,96 L580,90" fill="none" stroke="#868e96" stroke-width="1.2"/>
+<rect x="40" y="110" width="34" height="44" fill="#e9ecef" stroke="#fff" stroke-width="2"/>
+<text x="57.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#495057" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="74" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="91.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="108" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="125.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="142" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="159.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="176" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="193.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="210" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="227.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="244" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="261.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="278" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="295.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="312" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="329.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="346" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="363.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="380" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="397.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="414" y="110" width="34" height="44" fill="#ffe8cc" stroke="#fff" stroke-width="2"/>
+<text x="431.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="448" y="110" width="34" height="44" fill="#d0ebff" stroke="#fff" stroke-width="2"/>
+<text x="465.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#1864ab" font-family="SFMono-Regular, Menlo, Consolas, monospace">1</text>
+<rect x="482" y="110" width="34" height="44" fill="#d0ebff" stroke="#fff" stroke-width="2"/>
+<text x="499.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#1864ab" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="516" y="110" width="34" height="44" fill="#d0ebff" stroke="#fff" stroke-width="2"/>
+<text x="533.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#1864ab" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="550" y="110" width="34" height="44" fill="#d0ebff" stroke="#fff" stroke-width="2"/>
+<text x="567.0" y="139" text-anchor="middle" font-size="18" font-weight="600" fill="#1864ab" font-family="SFMono-Regular, Menlo, Consolas, monospace">0</text>
+<rect x="584" y="110" width="180" height="44" fill="#d0ebff" stroke="#fff" stroke-width="2"/>
+<text x="674" y="139" text-anchor="middle" font-size="15" fill="#1864ab" font-family="SFMono-Regular, Menlo, Consolas, monospace">000…000</text>
+<text x="674" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">000000000000</text>
+<text x="674" y="174" text-anchor="middle" font-size="12" fill="#868e96">나머지 48비트 전부 0</text>
+<path d="M43,186 L43,194 L71,194 L71,186" fill="none" stroke="#495057" stroke-width="1.6"/>
+<text x="57.0" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#495057">부호</text>
+<text x="57.0" y="238" text-anchor="middle" font-size="13" fill="#333">0</text>
+<text x="57.0" y="258" text-anchor="middle" font-size="13" fill="#333">→ 양수</text>
+<path d="M77,186 L77,194 L445,194 L445,186" fill="none" stroke="#d9480f" stroke-width="1.6"/>
+<text x="261.0" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#d9480f">지수 (11비트)</text>
+<text x="261.0" y="238" text-anchor="middle" font-size="13" fill="#333">10000110011₂ = 1075</text>
+<text x="261.0" y="258" text-anchor="middle" font-size="13" fill="#333">→ 1075 − 1023 = 52</text>
+<path d="M451,186 L451,194 L761,194 L761,186" fill="none" stroke="#1864ab" stroke-width="1.6"/>
+<text x="606.0" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#1864ab">가수 (52비트)</text>
+<text x="606.0" y="238" text-anchor="middle" font-size="13" fill="#333">1000…0</text>
+<text x="606.0" y="258" text-anchor="middle" font-size="13" fill="#333">→ 1.1₂ = 1 + ½ = 1.5</text>
+<rect x="220" y="286" width="360" height="48" rx="8" fill="#f8f9fa" stroke="#dee2e6"/>
+<text x="400" y="317" text-anchor="middle" font-size="17" font-weight="700" fill="#222">+ 1.5 × 2⁵² = 6755399441055744</text>
+</svg>

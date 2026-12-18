@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="450" fill="#ffffff"/>
+<text x="400" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="#222">구간마다 표현 가능한 double (같은 축척)</text>
+<text x="400" y="58" text-anchor="middle" font-size="13" fill="#555">점이 표현 가능한 값, 점 사이 간격이 ULP. 구간이 하나 올라갈 때마다 간격이 두 배가 된다</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d9480f"/></marker></defs>
+<text x="24" y="114" font-size="15" font-weight="700" fill="#222">[2⁵¹, 2⁵²)</text>
+<text x="24" y="136" font-size="14" font-weight="600" fill="#1c7ed6">ULP = 0.5</text>
+<line x1="222" y1="120" x2="752" y2="120" stroke="#adb5bd" stroke-width="1.5"/>
+<circle cx="240.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="300.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="360.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="420.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="480.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="540.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="600.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="660.0" cy="120" r="6" fill="#1c7ed6"/>
+<circle cx="720.0" cy="120" r="6" fill="#1c7ed6"/>
+<text x="240" y="148" text-anchor="middle" font-size="13" fill="#444" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">2⁵¹</text>
+<text x="360" y="148" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+1</text>
+<text x="480" y="148" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+2</text>
+<text x="600" y="148" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+3</text>
+<text x="720" y="148" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+4</text>
+<text x="300.0" y="148" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">+0.5</text>
+<text x="420.0" y="148" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">+1.5</text>
+<text x="540.0" y="148" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">+2.5</text>
+<text x="660.0" y="148" text-anchor="middle" font-size="11" fill="#868e96" font-family="SFMono-Regular, Menlo, Consolas, monospace">+3.5</text>
+<path d="M240,106 L240,100 L300.0,100 L300.0,106" fill="none" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="24" y="234" font-size="15" font-weight="700" fill="#222">[2⁵², 2⁵³)</text>
+<text x="24" y="256" font-size="14" font-weight="600" fill="#1c7ed6">ULP = 1</text>
+<line x1="222" y1="240" x2="752" y2="240" stroke="#adb5bd" stroke-width="1.5"/>
+<circle cx="240" cy="240" r="6" fill="#1c7ed6"/>
+<circle cx="360" cy="240" r="6" fill="#1c7ed6"/>
+<circle cx="480" cy="240" r="6" fill="#1c7ed6"/>
+<circle cx="600" cy="240" r="6" fill="#1c7ed6"/>
+<circle cx="720" cy="240" r="6" fill="#1c7ed6"/>
+<text x="240" y="268" text-anchor="middle" font-size="13" fill="#444" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">2⁵²</text>
+<text x="360" y="268" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+1</text>
+<text x="480" y="268" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+2</text>
+<text x="600" y="268" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+3</text>
+<text x="720" y="268" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+4</text>
+<path d="M240,226 L240,220 L360,220 L360,226" fill="none" stroke="#1c7ed6" stroke-width="1.5"/>
+<circle cx="540.0" cy="240" r="6" fill="#fff" stroke="#d9480f" stroke-width="2" stroke-dasharray="3 2"/>
+<path d="M540.0,230 Q510.0,194 486,228" fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="480.0" y="292.0" text-anchor="middle" font-size="13" fill="#d9480f">2⁵²+2.5 → 2⁵²+2 (짝수 쪽으로 반올림)</text>
+<text x="24" y="354" font-size="15" font-weight="700" fill="#222">[2⁵³, 2⁵⁴)</text>
+<text x="24" y="376" font-size="14" font-weight="600" fill="#1c7ed6">ULP = 2</text>
+<line x1="222" y1="360" x2="752" y2="360" stroke="#adb5bd" stroke-width="1.5"/>
+<circle cx="240" cy="360" r="6" fill="#1c7ed6"/>
+<circle cx="480" cy="360" r="6" fill="#1c7ed6"/>
+<circle cx="720" cy="360" r="6" fill="#1c7ed6"/>
+<text x="240" y="388" text-anchor="middle" font-size="13" fill="#444" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">2⁵³</text>
+<text x="360" y="388" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+1</text>
+<text x="480" y="388" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+2</text>
+<text x="600" y="388" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+3</text>
+<text x="720" y="388" text-anchor="middle" font-size="13" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">+4</text>
+<path d="M240,346 L240,340 L480,340 L480,346" fill="none" stroke="#1c7ed6" stroke-width="1.5"/>
+<circle cx="600" cy="360" r="6" fill="#fff" stroke="#d9480f" stroke-width="2" stroke-dasharray="3 2"/>
+<path d="M600,350 Q660.0,314 714,348" fill="none" stroke="#d9480f" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="660.0" y="412.0" text-anchor="middle" font-size="13" fill="#d9480f">2⁵³+3 → 2⁵³+4 (짝수 쪽으로 반올림)</text>
+</svg>

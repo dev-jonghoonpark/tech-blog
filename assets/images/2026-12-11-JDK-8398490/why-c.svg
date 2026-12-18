@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="380" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c92a2a"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1c7ed6"/></marker></defs>
+<text x="400" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">C를 어디에 두어야 C + y가 "정수만 있는 구간"에 머무를까</text>
+<rect x="280" y="94" width="360" height="32" fill="#d3f9d8"/>
+<text x="460.0" y="86" text-anchor="middle" font-size="12" fill="#2b8a3e">정수만 있는 구간 (ULP = 1)</text>
+<line x1="70" y1="110" x2="770" y2="110" stroke="#adb5bd" stroke-width="1.5"/>
+<line x1="100" y1="104" x2="100" y2="116" stroke="#495057" stroke-width="1.5"/>
+<text x="100" y="134" text-anchor="middle" font-size="13" fill="#444">2⁵¹</text>
+<line x1="280" y1="104" x2="280" y2="116" stroke="#495057" stroke-width="1.5"/>
+<text x="280" y="134" text-anchor="middle" font-size="13" fill="#444">2⁵²</text>
+<line x1="640" y1="104" x2="640" y2="116" stroke="#495057" stroke-width="1.5"/>
+<text x="640" y="134" text-anchor="middle" font-size="13" fill="#444">2⁵³</text>
+<text x="80" y="86" text-anchor="middle" font-size="12" fill="#c92a2a">ULP 0.5</text>
+<text x="705" y="86" text-anchor="middle" font-size="12" fill="#c92a2a">ULP 2</text>
+<circle cx="280" cy="110" r="7" fill="#c92a2a"/>
+<text x="280" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="#c92a2a">C = 2⁵²</text>
+<line x1="270" y1="166" x2="100" y2="166" stroke="#c92a2a" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="290" y1="166" x2="460" y2="166" stroke="#c92a2a" stroke-width="2" marker-end="url(#ar)"/>
+<text x="190.0" y="182" text-anchor="middle" font-size="12" fill="#555">y = −2⁵¹</text>
+<text x="370.0" y="182" text-anchor="middle" font-size="12" fill="#555">y = +2⁵¹</text>
+<text x="110" y="206" font-size="12" fill="#c92a2a">y가 음수면 바로 구간 밖</text>
+<rect x="280" y="254" width="360" height="32" fill="#d3f9d8"/>
+<text x="460.0" y="246" text-anchor="middle" font-size="12" fill="#2b8a3e">정수만 있는 구간 (ULP = 1)</text>
+<line x1="70" y1="270" x2="770" y2="270" stroke="#adb5bd" stroke-width="1.5"/>
+<line x1="100" y1="264" x2="100" y2="276" stroke="#495057" stroke-width="1.5"/>
+<text x="100" y="294" text-anchor="middle" font-size="13" fill="#444">2⁵¹</text>
+<line x1="280" y1="264" x2="280" y2="276" stroke="#495057" stroke-width="1.5"/>
+<text x="280" y="294" text-anchor="middle" font-size="13" fill="#444">2⁵²</text>
+<line x1="640" y1="264" x2="640" y2="276" stroke="#495057" stroke-width="1.5"/>
+<text x="640" y="294" text-anchor="middle" font-size="13" fill="#444">2⁵³</text>
+<text x="80" y="246" text-anchor="middle" font-size="12" fill="#c92a2a">ULP 0.5</text>
+<text x="705" y="246" text-anchor="middle" font-size="12" fill="#c92a2a">ULP 2</text>
+<circle cx="460" cy="270" r="7" fill="#1c7ed6"/>
+<text x="460" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#1c7ed6">C = 1.5·2⁵² (구간 한가운데)</text>
+<line x1="450" y1="326" x2="280" y2="326" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ab)"/>
+<line x1="470" y1="326" x2="640" y2="326" stroke="#1c7ed6" stroke-width="2" marker-end="url(#ab)"/>
+<text x="370.0" y="342" text-anchor="middle" font-size="12" fill="#555">y = −2⁵¹</text>
+<text x="550.0" y="342" text-anchor="middle" font-size="12" fill="#555">y = +2⁵¹</text>
+<text x="460" y="366" text-anchor="middle" font-size="12" fill="#1c7ed6">|y| &lt; 2⁵¹이면 양쪽 모두 구간 안</text>
+</svg>

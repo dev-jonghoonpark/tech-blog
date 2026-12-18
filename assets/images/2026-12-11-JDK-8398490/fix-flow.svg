@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 668" width="800" height="668" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="668" fill="#ffffff"/>
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker></defs>
+<text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#222">수정 후 y의 지수 e에 따른 분기</text>
+<text x="400" y="54" text-anchor="middle" font-size="12" fill="#555">주황색이 이번에 바뀐 부분. 이제 e = 1074(2⁵¹)는 트릭까지 내려가지 않는다</text>
+<text x="200" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#222">1번 지점: x = −Inf (PACKET_21)</text>
+<text x="200" y="108" text-anchor="middle" font-size="12" fill="#555">조건 하나만 바꿈</text>
+<rect x="30" y="130" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="110.0" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &gt; 1075(2⁵²) ?</text>
+<rect x="230" y="130" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="305.0" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >짝수</text>
+<line x1="190" y1="150" x2="228" y2="150" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="202" y="144" font-size="11" fill="#868e96">예</text>
+<line x1="110.0" y1="170" x2="110.0" y2="198" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="118.0" y="186" font-size="11" fill="#868e96">아니오</text>
+<rect x="30" y="200" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="110.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e == 1075(2⁵²) ?</text>
+<rect x="230" y="200" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="305.0" y="216.5" text-anchor="middle" font-size="13" font-weight="400" fill="#222" >bit 0 = 1의 자리</text>
+<text x="305.0" y="233.5" text-anchor="middle" font-size="13" font-weight="400" fill="#222" >로 홀짝 판정</text>
+<line x1="190" y1="220" x2="228" y2="220" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="202" y="214" font-size="11" fill="#868e96">예</text>
+<line x1="110.0" y1="240" x2="110.0" y2="268" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="118.0" y="256" font-size="11" fill="#868e96">아니오</text>
+<rect x="30" y="270" width="160" height="56" rx="8" fill="#fff4e6" stroke="#d9480f" stroke-width="2"/>
+<text x="110.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">e == 1074(2⁵¹) ?</text>
+<rect x="230" y="270" width="150" height="56" rx="8" fill="#ffffff" stroke="#d9480f" stroke-width="2"/>
+<text x="305.0" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">PACKET_23 (기존)</text>
+<text x="305.0" y="303" text-anchor="middle" font-size="12" font-weight="400" fill="#222" >bit 0: 0.5의 자리</text>
+<text x="305.0" y="320" text-anchor="middle" font-size="12" font-weight="400" fill="#222" >bit 1: 1의 자리</text>
+<line x1="190" y1="298" x2="228" y2="298" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="202" y="292" font-size="11" fill="#868e96">예</text>
+<line x1="110.0" y1="326" x2="110.0" y2="418" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="118.0" y="342" font-size="11" fill="#868e96">아니오</text>
+<rect x="30" y="420" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="110.0" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &lt; 1023(2⁰) ?</text>
+<rect x="230" y="420" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="305.0" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >정수 아님</text>
+<line x1="190" y1="440" x2="228" y2="440" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="202" y="434" font-size="11" fill="#868e96">예</text>
+<line x1="110.0" y1="460" x2="110.0" y2="508" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="118.0" y="476" font-size="11" fill="#868e96">아니오</text>
+<text x="124" y="370" font-size="11.5" fill="#d9480f">수정 전: e &gt; 1074(2⁵¹) ? (항상 거짓이라</text>
+<text x="124" y="386" font-size="11.5" fill="#d9480f">PACKET_23에 도달할 수 없었음)</text>
+<rect x="30" y="510" width="160" height="56" rx="8" fill="#ebfbee" stroke="#8ce99a" stroke-width="1.3"/>
+<text x="110.0" y="534.5" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >1.5·2⁵² 트릭</text>
+<text x="110.0" y="551.5" text-anchor="middle" font-size="10" font-weight="400" fill="#2b8a3e" >e = 1023(2⁰) ~ 1073(2⁵⁰)만 도착</text>
+<text x="590" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#222">3번 지점: x = ±0 (PACKET_40)</text>
+<text x="590" y="108" text-anchor="middle" font-size="12" fill="#555">분기와 판정 블록을 새로 추가</text>
+<rect x="420" y="130" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="500.0" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &gt; 1075(2⁵²) ?</text>
+<rect x="620" y="130" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="695.0" y="155" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >짝수</text>
+<line x1="580" y1="150" x2="618" y2="150" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="592" y="144" font-size="11" fill="#868e96">예</text>
+<line x1="500.0" y1="170" x2="500.0" y2="198" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="508.0" y="186" font-size="11" fill="#868e96">아니오</text>
+<rect x="420" y="200" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="500.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e == 1075(2⁵²) ?</text>
+<rect x="620" y="200" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="695.0" y="216.5" text-anchor="middle" font-size="13" font-weight="400" fill="#222" >bit 0 = 1의 자리</text>
+<text x="695.0" y="233.5" text-anchor="middle" font-size="13" font-weight="400" fill="#222" >로 홀짝 판정</text>
+<line x1="580" y1="220" x2="618" y2="220" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="592" y="214" font-size="11" fill="#868e96">예</text>
+<line x1="500.0" y1="240" x2="500.0" y2="268" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="508.0" y="256" font-size="11" fill="#868e96">아니오</text>
+<rect x="420" y="270" width="160" height="56" rx="8" fill="#fff4e6" stroke="#d9480f" stroke-width="2"/>
+<text x="500.0" y="303" text-anchor="middle" font-size="13" font-weight="700" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">e == 1074(2⁵¹) ?</text>
+<rect x="620" y="270" width="150" height="56" rx="8" fill="#fff4e6" stroke="#d9480f" stroke-width="2"/>
+<text x="695.0" y="286" text-anchor="middle" font-size="12" font-weight="700" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">PACKET_57 (신규)</text>
+<text x="695.0" y="303" text-anchor="middle" font-size="12" font-weight="400" fill="#222" >bit 0: 0.5의 자리</text>
+<text x="695.0" y="320" text-anchor="middle" font-size="12" font-weight="400" fill="#222" >bit 1: 1의 자리</text>
+<line x1="580" y1="298" x2="618" y2="298" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="592" y="292" font-size="11" fill="#868e96">예</text>
+<line x1="500.0" y1="326" x2="500.0" y2="418" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="508.0" y="342" font-size="11" fill="#868e96">아니오</text>
+<rect x="420" y="420" width="160" height="40" rx="8" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1.3"/>
+<text x="500.0" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">e &lt; 1023(2⁰) ?</text>
+<rect x="620" y="420" width="150" height="40" rx="8" fill="#ffffff" stroke="#ced4da" stroke-width="1.3"/>
+<text x="695.0" y="445" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >정수 아님</text>
+<line x1="580" y1="440" x2="618" y2="440" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="592" y="434" font-size="11" fill="#868e96">예</text>
+<line x1="500.0" y1="460" x2="500.0" y2="508" stroke="#868e96" stroke-width="1.5" marker-end="url(#k)"/>
+<text x="508.0" y="476" font-size="11" fill="#868e96">아니오</text>
+<text x="514" y="370" font-size="11.5" fill="#d9480f">수정 전: 이 분기가 없어서</text>
+<text x="514" y="386" font-size="11.5" fill="#d9480f">e = 1074(2⁵¹)도 트릭으로 내려감</text>
+<rect x="420" y="510" width="160" height="56" rx="8" fill="#ebfbee" stroke="#8ce99a" stroke-width="1.3"/>
+<text x="500.0" y="534.5" text-anchor="middle" font-size="13" font-weight="700" fill="#222" >1.5·2⁵² 트릭</text>
+<text x="500.0" y="551.5" text-anchor="middle" font-size="10" font-weight="400" fill="#2b8a3e" >e = 1023(2⁰) ~ 1073(2⁵⁰)만 도착</text>
+<line x1="400" y1="80" x2="400" y2="600" stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="400" y="624" text-anchor="middle" font-size="12" fill="#555">bit 0이 1이면 정수 아님, bit 1이 1이면 홀수, 둘 다 0이면 짝수</text>
+<text x="400" y="650" text-anchor="middle" font-size="12" fill="#555">괄호 안은 그 지수가 나타내는 크기. 예: 1075(2⁵²)는 |y|가 2⁵² 이상 2⁵³ 미만</text>
+</svg>

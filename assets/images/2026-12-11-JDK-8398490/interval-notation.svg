@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="800" height="240" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="240" fill="#ffffff"/>
+<text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222">꽉 찬 점은 포함, 빈 점은 제외</text>
+<line x1="90" y1="170" x2="760" y2="170" stroke="#adb5bd" stroke-width="1.5"/>
+<line x1="120" y1="164" x2="120" y2="176" stroke="#495057" stroke-width="1.5"/>
+<text x="120" y="196" text-anchor="middle" font-size="14" fill="#444">0</text>
+<line x1="120" y1="60" x2="120" y2="162" stroke="#f1f3f5" stroke-width="1"/>
+<line x1="270" y1="164" x2="270" y2="176" stroke="#495057" stroke-width="1.5"/>
+<text x="270" y="196" text-anchor="middle" font-size="14" fill="#444">1</text>
+<line x1="270" y1="60" x2="270" y2="162" stroke="#f1f3f5" stroke-width="1"/>
+<line x1="420" y1="164" x2="420" y2="176" stroke="#495057" stroke-width="1.5"/>
+<text x="420" y="196" text-anchor="middle" font-size="14" fill="#444">2</text>
+<line x1="420" y1="60" x2="420" y2="162" stroke="#f1f3f5" stroke-width="1"/>
+<line x1="570" y1="164" x2="570" y2="176" stroke="#495057" stroke-width="1.5"/>
+<text x="570" y="196" text-anchor="middle" font-size="14" fill="#444">3</text>
+<line x1="570" y1="60" x2="570" y2="162" stroke="#f1f3f5" stroke-width="1"/>
+<line x1="720" y1="164" x2="720" y2="176" stroke="#495057" stroke-width="1.5"/>
+<text x="720" y="196" text-anchor="middle" font-size="14" fill="#444">4</text>
+<line x1="720" y1="60" x2="720" y2="162" stroke="#f1f3f5" stroke-width="1"/>
+<line x1="270" y1="80" x2="420" y2="80" stroke="#1c7ed6" stroke-width="5"/>
+<circle cx="270" cy="80" r="7" fill="#1c7ed6"/>
+<circle cx="420" cy="80" r="7" fill="#fff" stroke="#1c7ed6" stroke-width="2.5"/>
+<text x="254" y="85" text-anchor="end" font-size="15" font-weight="700" fill="#1c7ed6" font-family="SFMono-Regular, Menlo, Consolas, monospace">[1, 2)</text>
+<text x="345" y="102" text-anchor="middle" font-size="13" fill="#1c7ed6">1 ≤ x &lt; 2 (2는 빠짐)</text>
+<line x1="420" y1="125" x2="720" y2="125" stroke="#2b8a3e" stroke-width="5"/>
+<circle cx="420" cy="125" r="7" fill="#2b8a3e"/>
+<circle cx="720" cy="125" r="7" fill="#fff" stroke="#2b8a3e" stroke-width="2.5"/>
+<text x="404" y="130" text-anchor="end" font-size="15" font-weight="700" fill="#2b8a3e" font-family="SFMono-Regular, Menlo, Consolas, monospace">[2, 4)</text>
+<text x="570" y="147" text-anchor="middle" font-size="13" fill="#2b8a3e">2 ≤ x &lt; 4</text>
+<text x="400" y="230" text-anchor="middle" font-size="13" fill="#333">2는 [1, 2)에는 없고 [2, 4)에만 있다. 이어 붙여도 겹치는 수도, 빠지는 수도 없다</text>
+</svg>
