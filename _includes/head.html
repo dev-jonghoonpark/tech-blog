@@ -21,6 +21,7 @@
   </script>
 
   {% seo title=false %}
+  {% if page.draft %}<meta name="robots" content="noindex, nofollow" />{% endif %}
 
   <title>
     {% if page.tag or page.title %} {% if page.tag %} {{ page.tag | escape }} {%
@@ -53,14 +54,14 @@
     {{ include_to_scssify | scssify }}
   </style>
 
-  {% if page.layout == 'post' %}
+  {% if page.layout == 'post' or page.layout == 'draft' %}
   <link href="/assets/css/syntax.min.css" rel="stylesheet" />
   {% endif %}
 
   <link rel="manifest" href="/manifest.json" />
   <meta name="theme-color" content="#070707" />
 
-  <script src="/assets/js/mobile.min.js" defer></script>
+  {% unless page.draft %}<script src="/assets/js/mobile.min.js" defer></script>{% endunless %}
 
   {% if page.math %}
   <!-- MathJax -->

@@ -46,6 +46,22 @@ pre {
   margin: 0.5rem 0;
 }
 
+/* draft 레이아웃은 헤더(네비게이션) 없이 본문만 보여 준다. 일반 글에서는 main의
+   안쪽 폭 58rem 중 헤더가 10rem을 차지하고 본문은 약 48rem이므로, 본문 폭을 똑같이
+   맞추려고 main의 최대 폭을 48rem + 좌우 padding 2rem으로 줄인다. 모바일(45rem 이하)에서는
+   원래도 헤더가 숨겨지므로 차이가 없다. */
+main.draft {
+  max-width: 50rem;
+}
+
+.post .draft-notice {
+  margin: 0 0 1rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #d69e2e;
+  background-color: #fffaf0;
+  font-size: 0.9rem;
+}
+
 .post h1,
 .post h2,
 .post h3,
