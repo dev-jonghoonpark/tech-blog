@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="250" fill="#ffffff"/>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#e7f0fb"/><line x1="0" y1="0" x2="0" y2="6" stroke="#a5c3e8" stroke-width="2"/>
+  </pattern>
+</defs>
+
+<text x="422" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222">compact 켜짐, byte[32]의 copyOf가 확장되는 모양</text>
+
+<g stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="4 4">
+  <line x1="110" y1="58" x2="110" y2="160"/><line x1="214" y1="58" x2="214" y2="160"/>
+  <line x1="318" y1="58" x2="318" y2="160"/><line x1="422" y1="58" x2="422" y2="160"/>
+  <line x1="526" y1="58" x2="526" y2="160"/><line x1="630" y1="58" x2="630" y2="160"/>
+  <line x1="734" y1="58" x2="734" y2="160"/>
+</g>
+<g font-size="12" fill="#868e96" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="110" y="52">0</text><text x="214" y="52">8</text><text x="318" y="52">16</text><text x="422" y="52">24</text>
+  <text x="526" y="52">32</text><text x="630" y="52">40</text><text x="734" y="52">48</text>
+  <text x="266" y="52" fill="#d9480f" font-weight="700">12</text>
+</g>
+
+<g font-size="12" fill="#495057" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="292" y="80">c[0..3]</text>
+  <text x="500" y="80">c[4..31]</text>
+  <text x="708" y="80" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">패딩</text>
+</g>
+
+<rect x="110" y="90" width="104" height="50" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="162" y="120" text-anchor="middle" font-size="13" fill="#868e96">헤더</text>
+<rect x="214" y="90" width="52" height="50" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="240" y="120" text-anchor="middle" font-size="13" fill="#868e96">길이</text>
+
+<rect x="266" y="90" width="52" height="50" fill="#ffe8cc" stroke="#d9480f" stroke-width="1.8"/>
+<text x="292" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#b8601f" font-family="SFMono-Regular, Menlo, Consolas, monospace">int</text>
+
+<g stroke="#1c7ed6" stroke-width="1.6" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <rect x="318" y="90" width="104" height="50" fill="#e7f0fb"/>
+  <rect x="422" y="90" width="104" height="50" fill="#e7f0fb"/>
+  <rect x="526" y="90" width="104" height="50" fill="#e7f0fb"/>
+  <rect x="630" y="90" width="52" height="50" fill="#e7f0fb" stroke="none"/>
+  <rect x="682" y="90" width="52" height="50" fill="url(#hatch)" stroke="none"/>
+  <rect x="630" y="90" width="104" height="50" fill="none"/>
+</g>
+<g font-size="14" font-weight="700" fill="#24589e" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="370" y="120">long</text><text x="474" y="120">long</text><text x="578" y="120">long</text><text x="682" y="120">long</text>
+</g>
+
+<!-- labels -->
+<line x1="292" y1="146" x2="292" y2="174" stroke="#d9480f" stroke-width="1.4"/>
+<text x="292" y="192" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d9480f" font-family="SFMono-Regular, Menlo, Consolas, monospace">LoadI → StoreI</text>
+<text x="292" y="210" text-anchor="middle" font-size="12" fill="#b8601f">int 하나로 읽어서 int 하나로 쓴다</text>
+<text x="292" y="226" text-anchor="middle" font-size="12" fill="#b8601f">(mismatched access)</text>
+
+<path d="M318,152 v8 h416 v-8" fill="none" stroke="#1c7ed6" stroke-width="1.4"/>
+<line x1="526" y1="160" x2="526" y2="174" stroke="#1c7ed6" stroke-width="1.4"/>
+<text x="526" y="192" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1c7ed6" font-family="SFMono-Regular, Menlo, Consolas, monospace">jlong_disjoint_arraycopy</text>
+<text x="526" y="210" text-anchor="middle" font-size="12" fill="#24589e">long 4개를 스텁이 메모리에서 직접 복사한다</text>
+<text x="526" y="226" text-anchor="middle" font-size="12" fill="#24589e">(로드 노드를 거치지 않는다)</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="300" fill="#ffffff"/>
+<defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#f8f9fa"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ced4da" stroke-width="2"/>
+  </pattern>
+</defs>
+
+<text x="422" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#222">길이 32인 byte[]의 메모리 배치</text>
+
+<!-- 8-byte grid -->
+<g stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="4 4">
+  <line x1="110" y1="58" x2="110" y2="236"/>
+  <line x1="214" y1="58" x2="214" y2="236"/>
+  <line x1="318" y1="58" x2="318" y2="236"/>
+  <line x1="422" y1="58" x2="422" y2="236"/>
+  <line x1="526" y1="58" x2="526" y2="236"/>
+  <line x1="630" y1="58" x2="630" y2="236"/>
+  <line x1="734" y1="58" x2="734" y2="236"/>
+</g>
+<g font-size="12" fill="#868e96" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="110" y="52">0</text><text x="214" y="52">8</text><text x="318" y="52">16</text><text x="422" y="52">24</text>
+  <text x="526" y="52">32</text><text x="630" y="52">40</text><text x="734" y="52">48</text>
+</g>
+
+<!-- row: compact off -->
+<text x="96" y="104" text-anchor="end" font-size="14" font-weight="700" fill="#222">compact 꺼짐</text>
+<rect x="110" y="78" width="156" height="44" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="188" y="105" text-anchor="middle" font-size="13" fill="#495057">헤더 12B</text>
+<rect x="266" y="78" width="52" height="44" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="292" y="105" text-anchor="middle" font-size="13" fill="#495057">길이</text>
+<rect x="318" y="78" width="416" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/>
+<text x="526" y="105" text-anchor="middle" font-size="13" fill="#2a7a52">원소 32개 (16 ~ 47)</text>
+<path d="M318,128 l-6,10 h12 z" fill="#2b8a3e"/>
+<text x="330" y="148" font-size="12.5" fill="#2b8a3e">base offset 16 — 8의 배수</text>
+
+<!-- row: compact on -->
+<text x="96" y="194" text-anchor="end" font-size="14" font-weight="700" fill="#222">compact 켜짐</text>
+<rect x="110" y="168" width="104" height="44" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="162" y="195" text-anchor="middle" font-size="13" fill="#495057">헤더 8B</text>
+<rect x="214" y="168" width="52" height="44" fill="#f1f3f5" stroke="#adb5bd"/>
+<text x="240" y="195" text-anchor="middle" font-size="13" fill="#495057">길이</text>
+<rect x="266" y="168" width="416" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/>
+<rect x="266" y="168" width="52" height="44" fill="#ffe8cc" stroke="#d9480f" stroke-width="1.6"/>
+<text x="500" y="195" text-anchor="middle" font-size="13" fill="#2a7a52">원소 32개 (12 ~ 43)</text>
+<rect x="682" y="168" width="52" height="44" fill="url(#hatch)" stroke="#adb5bd"/>
+<text x="708" y="195" text-anchor="middle" font-size="12" fill="#868e96">패딩</text>
+<path d="M266,218 l-6,10 h12 z" fill="#d9480f"/>
+<text x="278" y="238" font-size="12.5" fill="#d9480f">base offset 12 — 8의 배수가 아니다</text>
+<text x="278" y="256" font-size="12.5" fill="#d9480f">8바이트 경계(16)까지 4바이트(offset 12 ~ 15)가 남는다</text>
+
+<text x="422" y="288" text-anchor="middle" font-size="12" fill="#868e96">점선은 8바이트 경계. 객체 크기는 8의 배수로 맞춰지므로 compact 켜짐 쪽은 끝에 패딩 4바이트가 붙는다</text>
+</svg>

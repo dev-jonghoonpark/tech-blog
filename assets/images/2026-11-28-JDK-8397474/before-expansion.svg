@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 620" width="800" height="620" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="620" fill="#ffffff"/>
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker>
+</defs>
+
+<text x="400" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#222">c[0]을 읽던 로드가 LoadUB 두 개와 Phi가 되기까지</text>
+
+<!-- separators -->
+<g stroke="#eef1f4" stroke-width="1.2">
+  <line x1="20" y1="124" x2="780" y2="124"/>
+  <line x1="20" y1="212" x2="780" y2="212"/>
+  <line x1="20" y1="440" x2="780" y2="440"/>
+</g>
+
+<!-- labels -->
+<g>
+  <text x="24" y="78" font-size="14" font-weight="700" fill="#222">① 루프 unroll</text>
+  <text x="24" y="98" font-size="12" fill="#868e96">첫 반복(i = 0)이 떨어져 나온다</text>
+
+  <text x="24" y="164" font-size="14" font-weight="700" fill="#222">② arraycopy 건너뛰기</text>
+  <text x="24" y="184" font-size="12" fill="#868e96">c는 b의 복사본이라</text>
+  <text x="24" y="200" font-size="12" fill="#868e96">b를 직접 읽는다</text>
+
+  <text x="24" y="292" font-size="14" font-weight="700" fill="#222">③ b의 메모리가 Phi</text>
+  <text x="24" y="312" font-size="12" fill="#868e96">END가 상수가 아니라</text>
+  <text x="24" y="328" font-size="12" fill="#868e96">루프를 돌았는지 모른다</text>
+
+  <text x="24" y="508" font-size="14" font-weight="700" fill="#222">④ Phi 쪼개기</text>
+  <text x="24" y="528" font-size="12" fill="#868e96">b가 known instance(iid=96)라</text>
+  <text x="24" y="544" font-size="12" fill="#868e96">경로마다 따로 읽는다</text>
+</g>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+  <!-- step 1 -->
+  <rect x="250" y="60" width="230" height="44" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="365" y="87" font-size="14" fill="#495057">c[i] &amp; 0xff (i = 0..31)</text>
+  <rect x="540" y="60" width="200" height="44" rx="8" fill="#f4f6f8" stroke="#495057" stroke-width="1.4"/>
+  <text x="640" y="87" font-size="14" font-weight="700" fill="#222">c[0] &amp; 0xff</text>
+
+  <!-- step 2 -->
+  <rect x="250" y="146" width="230" height="44" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="365" y="173" font-size="14" fill="#495057">Load c[0]</text>
+  <rect x="540" y="146" width="200" height="44" rx="8" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.5"/>
+  <text x="640" y="173" font-size="14" font-weight="700" fill="#2a7a52">Load b[0]</text>
+
+  <!-- step 3 -->
+  <rect x="250" y="232" width="230" height="54" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="365" y="254" font-size="14" font-weight="700" fill="#495057">640 StoreB</text>
+  <text x="365" y="274" font-size="12" fill="#868e96" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">b[32] = 0 · 루프를 돈 경로</text>
+  <rect x="510" y="232" width="230" height="54" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="625" y="254" font-size="14" font-weight="700" fill="#495057">172</text>
+  <text x="625" y="274" font-size="12" fill="#868e96" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">copyOf 직후 · 안 돈 경로</text>
+  <rect x="400" y="318" width="200" height="42" rx="8" fill="#e7f0fb" stroke="#1c7ed6" stroke-width="1.5"/>
+  <text x="500" y="344" font-size="14" font-weight="700" fill="#24589e">메모리 Phi</text>
+  <rect x="400" y="384" width="200" height="42" rx="8" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.5"/>
+  <text x="500" y="410" font-size="14" font-weight="700" fill="#2a7a52">Load b[0]</text>
+
+  <!-- step 4 -->
+  <rect x="250" y="460" width="230" height="54" rx="8" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.5"/>
+  <text x="365" y="482" font-size="14" font-weight="700" fill="#2a7a52">890 LoadUB</text>
+  <text x="365" y="502" font-size="12" fill="#2a7a52">b[0] · 메모리 = 640</text>
+  <rect x="510" y="460" width="230" height="54" rx="8" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.5"/>
+  <text x="625" y="482" font-size="14" font-weight="700" fill="#2a7a52">891 LoadUB</text>
+  <text x="625" y="502" font-size="12" fill="#2a7a52">b[0] · 메모리 = 172</text>
+  <rect x="400" y="546" width="200" height="54" rx="8" fill="#ffe8cc" stroke="#d9480f" stroke-width="1.6"/>
+  <text x="500" y="568" font-size="14" font-weight="700" fill="#b8601f">889 Phi</text>
+  <text x="500" y="588" font-size="12" fill="#b8601f">int:0..255</text>
+</g>
+
+<g stroke="#868e96" stroke-width="1.5" fill="none" marker-end="url(#ag)">
+  <line x1="480" y1="82" x2="536" y2="82"/>
+  <line x1="480" y1="168" x2="536" y2="168"/>
+  <line x1="365" y1="286" x2="460" y2="316"/>
+  <line x1="625" y1="286" x2="540" y2="316"/>
+  <line x1="500" y1="360" x2="500" y2="382"/>
+  <line x1="365" y1="514" x2="460" y2="544"/>
+  <line x1="625" y1="514" x2="540" y2="544"/>
+</g>
+<text x="612" y="410" font-size="12" fill="#868e96">← 이 로드를 쪼갠다</text>
+</svg>

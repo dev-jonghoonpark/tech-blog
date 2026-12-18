@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="430" fill="#ffffff"/>
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#868e96"/></marker>
+</defs>
+
+<!-- column headers -->
+<g font-size="13" font-weight="700" fill="#495057" text-anchor="middle">
+  <text x="156" y="30">b의 offset 12 ~ 15</text>
+  <text x="400" y="30">로드가 내놓는 int</text>
+  <text x="644" y="30">c의 offset 12 ~ 15</text>
+</g>
+
+<!-- ===== panel 1: normal ===== -->
+<text x="20" y="62" font-size="14" font-weight="700" fill="#2b8a3e">정상: LoadI가 4바이트를 읽는다</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+  <rect x="60" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="84" y="108" fill="#2a7a52">01</text>
+  <rect x="108" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="132" y="108" fill="#2a7a52">02</text>
+  <rect x="156" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="180" y="108" fill="#2a7a52">03</text>
+  <rect x="204" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="228" y="108" fill="#2a7a52">04</text>
+
+  <rect x="320" y="80" width="160" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="400" y="108" fill="#222">0x04030201</text>
+
+  <rect x="548" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="572" y="108" fill="#2a7a52">01</text>
+  <rect x="596" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="620" y="108" fill="#2a7a52">02</text>
+  <rect x="644" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="668" y="108" fill="#2a7a52">03</text>
+  <rect x="692" y="80" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="716" y="108" fill="#2a7a52">04</text>
+</g>
+<path d="M60,132 v8 h192 v-8" fill="none" stroke="#2b8a3e" stroke-width="1.4"/>
+<text x="156" y="158" text-anchor="middle" font-size="12" fill="#2a7a52">4바이트를 모두 읽는다</text>
+<g stroke="#868e96" stroke-width="1.5" marker-end="url(#ag)">
+  <line x1="256" y1="102" x2="316" y2="102"/>
+  <line x1="484" y1="102" x2="544" y2="102"/>
+</g>
+<g font-size="12" font-weight="700" fill="#495057" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="286" y="94">LoadI</text><text x="514" y="94">StoreI</text>
+</g>
+<g font-size="12" fill="#868e96" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="572" y="142">c[0]</text><text x="620" y="142">c[1]</text><text x="668" y="142">c[2]</text><text x="716" y="142">c[3]</text>
+</g>
+
+<line x1="20" y1="185" x2="780" y2="185" stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+<!-- ===== panel 2: bug ===== -->
+<text x="20" y="220" font-size="14" font-weight="700" fill="#c92a2a">버그: LoadI 자리에 LoadUB의 Phi가 들어갔다</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" text-anchor="middle">
+  <rect x="60" y="238" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.8"/><text x="84" y="266" fill="#2a7a52">01</text>
+  <rect x="108" y="238" width="48" height="44" fill="#f8f9fa" stroke="#dee2e6"/><text x="132" y="266" fill="#adb5bd">02</text>
+  <rect x="156" y="238" width="48" height="44" fill="#f8f9fa" stroke="#dee2e6"/><text x="180" y="266" fill="#adb5bd">03</text>
+  <rect x="204" y="238" width="48" height="44" fill="#f8f9fa" stroke="#dee2e6"/><text x="228" y="266" fill="#adb5bd">04</text>
+
+  <rect x="320" y="238" width="160" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="400" y="266" fill="#222">0x<tspan fill="#c92a2a">000000</tspan>01</text>
+
+  <rect x="548" y="238" width="48" height="44" fill="#e6f4ec" stroke="#2b8a3e" stroke-width="1.4"/><text x="572" y="266" fill="#2a7a52">01</text>
+  <rect x="596" y="238" width="48" height="44" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.6"/><text x="620" y="266" fill="#c92a2a">00</text>
+  <rect x="644" y="238" width="48" height="44" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.6"/><text x="668" y="266" fill="#c92a2a">00</text>
+  <rect x="692" y="238" width="48" height="44" fill="#fff5f5" stroke="#c92a2a" stroke-width="1.6"/><text x="716" y="266" fill="#c92a2a">00</text>
+</g>
+<line x1="84" y1="290" x2="84" y2="300" stroke="#2b8a3e" stroke-width="1.4"/>
+<text x="84" y="316" text-anchor="middle" font-size="12" fill="#2a7a52">1바이트만 읽는다</text>
+<path d="M108,290 v8 h144 v-8" fill="none" stroke="#adb5bd" stroke-width="1.4"/>
+<text x="180" y="316" text-anchor="middle" font-size="12" fill="#868e96" dx="18">처음부터 읽히지 않는다</text>
+<text x="400" y="304" text-anchor="middle" font-size="12" fill="#c92a2a">int로 늘리며 위 3바이트를 0으로 채운다</text>
+<g stroke="#868e96" stroke-width="1.5" marker-end="url(#ag)">
+  <line x1="256" y1="260" x2="316" y2="260"/>
+  <line x1="484" y1="260" x2="544" y2="260"/>
+</g>
+<g font-size="12" font-weight="700" fill="#495057" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="286" y="252">LoadUB</text><text x="514" y="252">StoreI</text>
+</g>
+<g font-size="12" fill="#868e96" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="572" y="300">c[0]</text><text x="620" y="300">c[1]</text><text x="668" y="300">c[2]</text><text x="716" y="300">c[3]</text>
+</g>
+<text x="644" y="322" text-anchor="middle" font-size="12" fill="#c92a2a">StoreI는 받은 int를 그대로 4바이트로 쓴다</text>
+
+<!-- little endian note -->
+<rect x="20" y="352" width="760" height="58" rx="8" fill="#f8f9fa" stroke="#e9ecef"/>
+<text x="40" y="376" font-size="12.5" fill="#495057">리틀 엔디언이라 int의 낮은 자리 바이트가 낮은 주소에 놓인다.</text>
+<text x="40" y="396" font-size="12.5" fill="#495057">그래서 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">0x00000001</tspan>의 01이 offset 12(c[0])에 들어가 0번 바이트는 원래 값 그대로 남고 c[1..3]이 0이 된다.</text>
+</svg>
