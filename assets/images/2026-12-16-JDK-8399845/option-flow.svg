@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" width="800" height="660" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+</defs>
+<rect width="800" height="660" fill="#ffffff"/>
+
+<!-- title -->
+<text x="400" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#222">VM 옵션이 대상 프로세스까지 가는 길</text>
+
+<!-- column headers -->
+<text x="210" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#2f5e94">jtreg가 넘긴 옵션</text>
+<text x="590" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#2f7a3a">테스트가 넘긴 옵션</text>
+
+<!-- left column: jtreg path -->
+<g>
+  <rect x="40" y="76" width="340" height="60" rx="8" fill="#eaf2fb" stroke="#9bbbe0"/>
+  <text x="210" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#222">jtreg 실행 (CI)</text>
+  <text x="210" y="122" text-anchor="middle" font-size="12" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">-vmoptions:"-Xcomp … -XX:+DeoptimizeALot"</text>
+
+  <rect x="40" y="176" width="340" height="60" rx="8" fill="#eaf2fb" stroke="#9bbbe0"/>
+  <text x="210" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#222">시스템 프로퍼티로 전달</text>
+  <text x="210" y="222" text-anchor="middle" font-size="12" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">test.vm.opts / test.java.opts</text>
+
+  <rect x="40" y="276" width="340" height="60" rx="8" fill="#eaf2fb" stroke="#9bbbe0"/>
+  <text x="210" y="300" text-anchor="middle" font-size="14" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">Utils.getTestJavaOpts()</text>
+  <text x="210" y="322" text-anchor="middle" font-size="12" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">VM_OPTIONS + JAVA_OPTIONS</text>
+
+  <line x1="210" y1="136" x2="210" y2="172" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="210" y1="236" x2="210" y2="272" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+</g>
+
+<!-- right column: test path -->
+<g>
+  <rect x="420" y="76" width="340" height="60" rx="8" fill="#eef7ee" stroke="#a5cfa5"/>
+  <text x="590" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#222">TestVectorDebugInfoDecode</text>
+  <text x="590" y="122" text-anchor="middle" font-size="12" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">-XX:-TieredCompilation -Xbatch …</text>
+
+  <rect x="420" y="176" width="340" height="60" rx="8" fill="#eef7ee" stroke="#a5cfa5"/>
+  <text x="590" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">LingeredApp.startApp()</text>
+  <text x="590" y="222" text-anchor="middle" font-size="12" fill="#444" font-family="SFMono-Regular, Menlo, Consolas, monospace">prependTestJavaOpts(additionalJvmOpts)</text>
+
+  <line x1="590" y1="136" x2="590" y2="172" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+</g>
+
+<!-- merge -->
+<rect x="160" y="380" width="480" height="60" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+<text x="400" y="404" text-anchor="middle" font-size="14" font-weight="700" fill="#222" font-family="SFMono-Regular, Menlo, Consolas, monospace">Utils.prependTestJavaOpts(userArgs)</text>
+<text x="400" y="426" text-anchor="middle" font-size="12" fill="#555">getTestJavaOpts() 결과를 앞에, userArgs를 뒤에 붙인다</text>
+
+<line x1="210" y1="336" x2="210" y2="376" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="220" y="362" font-size="12" font-weight="600" fill="#2f5e94">앞에</text>
+<line x1="590" y1="236" x2="590" y2="376" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600" y="312" font-size="12" font-weight="600" fill="#2f7a3a">뒤에 (userArgs)</text>
+
+<line x1="400" y1="440" x2="400" y2="466" stroke="#8a96a3" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+<!-- final command line -->
+<text x="40" y="486" font-size="14" font-weight="700" fill="#222">대상 프로세스(LingeredAppWithVector)의 최종 VM 옵션</text>
+
+<text x="40" y="517" font-size="12" font-weight="600" fill="#2f5e94">앞 · jtreg 옵션</text>
+<text x="40" y="567" font-size="12" font-weight="600" fill="#2f7a3a">뒤 · 테스트 옵션</text>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" text-anchor="middle">
+  <!-- front row -->
+  <rect x="150" y="497" width="67" height="34" rx="6" fill="#eaf2fb" stroke="#9bbbe0"/>
+  <text x="183.5" y="519" fill="#222">-Xcomp</text>
+  <rect x="225" y="497" width="32" height="34" rx="6" fill="#eaf2fb" stroke="#9bbbe0"/>
+  <text x="241" y="519" fill="#222">…</text>
+  <rect x="265" y="497" width="192" height="34" rx="6" fill="#f4f6f8" stroke="#c9d1da" stroke-dasharray="4 3"/>
+  <text x="361" y="519" fill="#999">-XX:+TieredCompilation</text>
+  <line x1="275" y1="514" x2="447" y2="514" stroke="#999" stroke-width="1.4"/>
+  <rect x="465" y="497" width="169" height="34" rx="6" fill="#fdecea" stroke="#e06c5f" stroke-width="1.6"/>
+  <text x="549.5" y="519" fill="#b3261e" font-weight="700">-XX:+DeoptimizeALot</text>
+
+  <!-- back row -->
+  <rect x="150" y="547" width="192" height="34" rx="6" fill="#eef7ee" stroke="#a5cfa5"/>
+  <text x="246" y="569" fill="#222">-XX:-TieredCompilation</text>
+  <rect x="350" y="547" width="75" height="34" rx="6" fill="#eef7ee" stroke="#a5cfa5"/>
+  <text x="387.5" y="569" fill="#222">-Xbatch</text>
+  <rect x="433" y="547" width="32" height="34" rx="6" fill="#eef7ee" stroke="#a5cfa5"/>
+  <text x="449" y="569" fill="#222">…</text>
+</g>
+
+<!-- override connector -->
+<line x1="300" y1="547" x2="330" y2="534" stroke="#8a96a3" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+<!-- notes -->
+<text x="40" y="614" font-size="13" fill="#555"><tspan font-weight="700" fill="#777">+TieredCompilation</tspan> — 뒤에 붙은 -XX:-TieredCompilation이 덮어써서 무효</text>
+<text x="40" y="638" font-size="13" fill="#b3261e"><tspan font-weight="700">+DeoptimizeALot</tspan> — 뒤에 끄는 옵션이 없어서 그대로 적용됨</text>
+</svg>
