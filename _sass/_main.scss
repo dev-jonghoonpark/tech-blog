@@ -425,6 +425,8 @@ figcaption {
   --content-table-head-cell-border-width: 0 0 2px;
   --content-table-body-last-row-cell-border-bottom-width: 0;
   --content-table-foot-cell-border-width: 2px 0 0;
+  // 긴 경로·URL 같은 끊을 곳 없는 문자열이 모바일에서 화면 밖으로 넘치지 않게 한다
+  overflow-wrap: break-word;
 }
 
 .content li + li {
