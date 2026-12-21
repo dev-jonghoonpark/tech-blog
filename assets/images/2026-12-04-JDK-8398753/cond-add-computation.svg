@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530" width="800" height="530" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="530" fill="#ffffff"/>
+<defs>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#666"/></marker>
+</defs>
+
+<!-- row 1: Java code -->
+<rect x="20" y="20" width="340" height="150" rx="8" fill="#f7f8fa" stroke="#dfe4ea"/>
+<text x="40" y="46" font-size="14" font-weight="700" fill="#222">Java 코드</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#222">
+  <text x="40" y="76">int p = field;</text>
+  <text x="40" y="96">int result = p - q;</text>
+  <text x="40" y="116">if (p &lt; q) {</text>
+  <text x="72" y="136">result += p;</text>
+  <text x="40" y="156">}</text>
+</g>
+
+<line x1="368" y1="95" x2="432" y2="95" stroke="#666" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="400" y="84" text-anchor="middle" font-size="11" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">C2 파싱</text>
+
+<!-- row 1: what C2 sees -->
+<rect x="440" y="20" width="340" height="150" rx="8" fill="#f7f8fa" stroke="#dfe4ea"/>
+<text x="460" y="46" font-size="14" font-weight="700" fill="#222">C2가 보는 모양</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#222">
+  <text x="460" y="80" font-size="14">X = p - q,  Y = p</text>
+  <text x="460" y="114" font-size="17" font-weight="700">(p &lt; q) ? X + Y : X</text>
+</g>
+<text x="460" y="148" font-size="12" fill="#777">분기 + Phi로 표현된 조건부 덧셈</text>
+
+<!-- arrow down -->
+<line x1="610" y1="172" x2="610" y2="206" stroke="#666" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="622" y="194" font-size="11" fill="#666" font-family="SFMono-Regular, Menlo, Consolas, monospace">is_cond_add()</text>
+
+<!-- row 2: branch-free form, colored by role -->
+<rect x="120" y="212" width="560" height="60" rx="8" fill="#f7f8fa" stroke="#9aa5b1" stroke-width="1.2"/>
+<text x="400" y="250" text-anchor="middle" font-size="20" font-weight="700" font-family="SFMono-Regular, Menlo, Consolas, monospace" fill="#777">(<tspan fill="#b8601f">CmpLTMask(p, q)</tspan> <tspan fill="#24589e">&amp; Y</tspan>) <tspan fill="#2a7a52">+ X</tspan></text>
+
+<!-- brackets under each part -->
+<g stroke-width="1.6" fill="none">
+  <path d="M262,282 v6 h180 v-6" stroke="#e8833a"/>
+  <path d="M454,282 v6 h36 v-6" stroke="#3f78d1"/>
+  <path d="M514,282 v6 h36 v-6" stroke="#3a9a6b"/>
+  <line x1="352" y1="288" x2="250" y2="306" stroke="#e8833a"/>
+  <line x1="472" y1="288" x2="460" y2="306" stroke="#3f78d1"/>
+  <line x1="532" y1="288" x2="640" y2="306" stroke="#3a9a6b"/>
+</g>
+<g font-size="12.5" text-anchor="middle">
+  <text x="230" y="322" font-weight="700" fill="#b8601f">조건: p &lt; q 를 값으로</text>
+  <text x="230" y="339" fill="#555">참이면 -1 (모든 비트 1), 거짓이면 0</text>
+  <text x="460" y="322" font-weight="700" fill="#24589e">더할 값 고르기</text>
+  <text x="460" y="339" fill="#555">-1 &amp; Y = Y,  0 &amp; Y = 0</text>
+  <text x="650" y="322" font-weight="700" fill="#2a7a52">기본값에 더하기</text>
+  <text x="650" y="339" fill="#555">X = p - q</text>
+</g>
+
+<!-- row 3: two cases -->
+<rect x="20" y="370" width="370" height="140" rx="8" fill="#ffffff" stroke="#dfe4ea"/>
+<text x="40" y="398" font-size="14" font-weight="700" fill="#222">p &lt; q 일 때  <tspan font-weight="400" fill="#777">(p = 1, q = 2)</tspan></text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#222">
+  <text x="40" y="432"><tspan fill="#b8601f">CmpLTMask = -1</tspan> <tspan fill="#777">(0xFFFFFFFF)</tspan></text>
+  <text x="40" y="458"><tspan fill="#24589e">-1 &amp; Y    = Y = 1</tspan></text>
+  <text x="40" y="484"><tspan fill="#2a7a52">X + 1     = -1 + 1 = </tspan><tspan font-weight="700" fill="#2a7a52">0</tspan></text>
+</g>
+
+<rect x="410" y="370" width="370" height="140" rx="8" fill="#ffffff" stroke="#dfe4ea"/>
+<text x="430" y="398" font-size="14" font-weight="700" fill="#222">p ≥ q 일 때  <tspan font-weight="400" fill="#777">(p = 3, q = 2)</tspan></text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#222">
+  <text x="430" y="432"><tspan fill="#b8601f">CmpLTMask = 0</tspan></text>
+  <text x="430" y="458"><tspan fill="#24589e">0 &amp; Y     = 0</tspan></text>
+  <text x="430" y="484"><tspan fill="#2a7a52">X + 0     = 1 + 0 = </tspan><tspan font-weight="700" fill="#2a7a52">1</tspan></text>
+</g>
+</svg>

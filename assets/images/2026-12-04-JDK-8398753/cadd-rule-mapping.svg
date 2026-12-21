@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="450" fill="#ffffff"/>
+
+<text x="200" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#222">match: Ideal 노드 트리</text>
+<text x="610" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#222">ins_encode: x86 명령어</text>
+
+<!-- tree edges -->
+<g stroke="#9aa5b1" stroke-width="1.4" fill="none">
+  <line x1="210" y1="88" x2="110" y2="142"/>
+  <line x1="210" y1="88" x2="310" y2="142"/>
+  <line x1="110" y1="178" x2="90" y2="232"/>
+  <line x1="110" y1="178" x2="200" y2="232"/>
+  <line x1="310" y1="178" x2="280" y2="232"/>
+  <line x1="310" y1="178" x2="340" y2="232"/>
+  <line x1="90" y1="268" x2="60" y2="322"/>
+  <line x1="90" y1="268" x2="120" y2="322"/>
+</g>
+
+<!-- Set p label -->
+<text x="210" y="46" text-anchor="middle" font-size="12" fill="#555" font-family="SFMono-Regular, Menlo, Consolas, monospace">Set p (결과 → Rp)</text>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">
+  <!-- AddI: addl (green) -->
+  <rect x="150" y="52" width="120" height="36" rx="6" fill="#e8f5ee" stroke="#3a9a6b" stroke-width="1.6"/>
+  <text x="210" y="75" fill="#2a7a52">AddI</text>
+  <!-- AndI: jge (blue) -->
+  <rect x="50" y="142" width="120" height="36" rx="6" fill="#eaf1fb" stroke="#3f78d1" stroke-width="1.6"/>
+  <text x="110" y="165" fill="#24589e">AndI</text>
+  <!-- SubI: subl (orange) -->
+  <rect x="250" y="142" width="120" height="36" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6"/>
+  <text x="310" y="165" fill="#b8601f">SubI</text>
+  <!-- CmpLTMask: flags from subl (orange, dashed) -->
+  <rect x="20" y="232" width="140" height="36" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="90" y="255" fill="#b8601f">CmpLTMask</text>
+  <!-- leaves -->
+  <rect x="178" y="232" width="44" height="36" rx="18" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="200" y="255" fill="#222">y</text>
+  <rect x="258" y="232" width="44" height="36" rx="18" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="280" y="255" fill="#222">p</text>
+  <rect x="318" y="232" width="44" height="36" rx="18" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="340" y="255" fill="#222">q</text>
+  <rect x="38" y="322" width="44" height="36" rx="18" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="60" y="345" fill="#222">p</text>
+  <rect x="98" y="322" width="44" height="36" rx="18" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="120" y="345" fill="#222">q</text>
+</g>
+<text x="200" y="290" text-anchor="middle" font-size="11" fill="#777">아무 노드나 가능</text>
+<text x="310" y="290" text-anchor="middle" font-size="11" fill="#777">위의 p, q와 같은 노드여야 함</text>
+
+<!-- asm panel -->
+<rect x="420" y="44" width="360" height="300" rx="8" fill="#f7f8fa" stroke="#dfe4ea"/>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <rect x="436" y="60" width="6" height="64" rx="3" fill="#e8833a"/>
+  <text x="456" y="82" font-size="16" font-weight="700" fill="#b8601f">subl  Rp, Rq</text>
+  <text x="456" y="104" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">Rp ← p − q  (SubI)</text>
+  <text x="456" y="120" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">플래그 ← p와 q 비교  (CmpLTMask 대신)</text>
+
+  <rect x="436" y="140" width="6" height="64" rx="3" fill="#3f78d1"/>
+  <text x="456" y="162" font-size="16" font-weight="700" fill="#24589e">jge   done</text>
+  <text x="456" y="184" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">p ≥ q 이면 덧셈을 건너뜀</text>
+  <text x="456" y="200" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">마스크 &amp; y 가 0인 경우  (AndI 대신)</text>
+
+  <rect x="436" y="220" width="6" height="48" rx="3" fill="#3a9a6b"/>
+  <text x="456" y="242" font-size="16" font-weight="700" fill="#2a7a52">addl  Rp, Ry</text>
+  <text x="456" y="262" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">Rp ← (p − q) + y  (AddI)</text>
+
+  <text x="456" y="300" font-size="16" font-weight="700" fill="#555">done:</text>
+  <text x="456" y="324" font-size="12" fill="#555" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">결과는 Rp에 남는다</text>
+</g>
+
+<!-- bottom note -->
+<rect x="20" y="376" width="760" height="58" rx="8" fill="#fdecec" stroke="#d64545" stroke-width="1.2"/>
+<text x="400" y="400" text-anchor="middle" font-size="13" font-weight="700" fill="#b83232">Rp는 입력 p이면서 출력이다. 첫 명령어 subl이 Rp를 덮어쓰면 원래 p 값은 사라진다.</text>
+<text x="400" y="421" text-anchor="middle" font-size="13" fill="#b83232">그 뒤 addl이 Ry를 읽으므로, Ry가 Rp와 같은 레지스터라면 원래 y 대신 p − q를 읽는다.</text>
+</svg>

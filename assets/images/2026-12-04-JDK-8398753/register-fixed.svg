@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 505" width="800" height="505" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<rect width="800" height="505" fill="#ffffff"/>
+
+<!-- column headers -->
+<text x="370" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">p &lt; q 일 때</text>
+<text x="370" y="55" text-anchor="middle" font-size="13" fill="#555">p = 1, q = 2, Ry == Rp</text>
+<text x="660" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222">p ≥ q 일 때</text>
+<text x="660" y="55" text-anchor="middle" font-size="13" fill="#555">p = 3, q = 2, Ry == Rp</text>
+<line x1="515" y1="22" x2="515" y2="495" stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="5 4"/>
+
+<!-- register name labels -->
+<g font-size="13" font-weight="600" fill="#555" text-anchor="middle" font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="340" y="88">Rp = Ry</text>
+  <text x="460" y="88">Rq</text>
+  <text x="630" y="88">Rp = Ry</text>
+  <text x="745" y="88">Rq</text>
+</g>
+
+<!-- instruction gutter -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace">
+  <text x="24" y="122" font-size="14" font-weight="700" fill="#222">시작</text>
+  <text x="24" y="140" font-size="12" fill="#777" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">y = p 라서 같은 레지스터</text>
+
+  <text x="24" y="197" font-size="14" font-weight="700" fill="#222">cmpl Rp, Rq</text>
+  <text x="24" y="215" font-size="12" fill="#777" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">비교만 하고 아무것도 쓰지 않음</text>
+
+  <text x="24" y="272" font-size="14" font-weight="700" fill="#222">jge done</text>
+  <text x="24" y="290" font-size="12" fill="#777" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">p ≥ q 이면 done으로</text>
+
+  <text x="24" y="347" font-size="14" font-weight="700" fill="#222">addl Rp, Ry</text>
+  <text x="24" y="365" font-size="12" fill="#777" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">Rp ← Rp + Ry</text>
+
+  <text x="24" y="422" font-size="14" font-weight="700" fill="#222">done:</text>
+  <text x="24" y="440" font-size="14" font-weight="700" fill="#222">subl Rp, Rq</text>
+  <text x="24" y="458" font-size="12" fill="#777" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">Rp ← Rp − q</text>
+</g>
+
+<!-- row separators -->
+<g stroke="#eef1f4" stroke-width="1">
+  <line x1="20" y1="163" x2="780" y2="163"/>
+  <line x1="20" y1="238" x2="780" y2="238"/>
+  <line x1="20" y1="313" x2="780" y2="313"/>
+  <line x1="20" y1="388" x2="780" y2="388"/>
+</g>
+
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700" text-anchor="middle">
+  <!-- row 0: start -->
+  <rect x="270" y="102" width="140" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="340" y="130" fill="#222">1</text>
+  <rect x="430" y="102" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="460" y="130" fill="#222">2</text>
+  <rect x="560" y="102" width="140" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="630" y="130" fill="#222">3</text>
+  <rect x="715" y="102" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="745" y="130" fill="#222">2</text>
+
+  <!-- row 1: cmpl (no write) -->
+  <rect x="270" y="177" width="140" height="44" rx="6" fill="#eaf1fb" stroke="#3f78d1" stroke-width="1.6"/>
+  <text x="340" y="205" fill="#24589e">1</text>
+  <rect x="430" y="177" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="460" y="205" fill="#222">2</text>
+  <rect x="560" y="177" width="140" height="44" rx="6" fill="#eaf1fb" stroke="#3f78d1" stroke-width="1.6"/>
+  <text x="630" y="205" fill="#24589e">3</text>
+  <rect x="715" y="177" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="745" y="205" fill="#222">2</text>
+
+  <!-- row 2: jge -->
+  <rect x="270" y="252" width="140" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="340" y="280" fill="#222">1</text>
+  <rect x="430" y="252" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="460" y="280" fill="#222">2</text>
+  <rect x="560" y="252" width="140" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="630" y="280" fill="#222">3</text>
+  <rect x="715" y="252" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="745" y="280" fill="#222">2</text>
+
+  <!-- row 3: addl -->
+  <rect x="270" y="327" width="140" height="44" rx="6" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.6"/>
+  <text x="340" y="355" fill="#b8601f">2</text>
+  <rect x="430" y="327" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="460" y="355" fill="#222">2</text>
+  <rect x="560" y="327" width="215" height="44" rx="6" fill="#ffffff" stroke="#c9d1da" stroke-dasharray="5 4"/>
+  <text x="667" y="354" fill="#999" font-size="14" font-weight="600" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif">건너뜀</text>
+
+  <!-- row 4: subl -->
+  <rect x="270" y="410" width="140" height="44" rx="6" fill="#e8f5ee" stroke="#3a9a6b" stroke-width="1.6"/>
+  <text x="340" y="438" fill="#2a7a52">0</text>
+  <rect x="430" y="410" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="460" y="438" fill="#222">2</text>
+  <rect x="560" y="410" width="140" height="44" rx="6" fill="#e8f5ee" stroke="#3a9a6b" stroke-width="1.6"/>
+  <text x="630" y="438" fill="#2a7a52">1</text>
+  <rect x="715" y="410" width="60" height="44" rx="6" fill="#f4f6f8" stroke="#c9d1da"/>
+  <text x="745" y="438" fill="#222">2</text>
+</g>
+
+<!-- annotations -->
+<g font-size="12" text-anchor="middle" font-weight="600">
+  <text x="340" y="234" fill="#24589e">p(= y)가 그대로 남아 있다</text>
+  <text x="630" y="234" fill="#24589e">p(= y)가 그대로 남아 있다</text>
+  <text x="340" y="309" fill="#555" font-weight="400">1 &lt; 2 이므로 통과</text>
+  <text x="630" y="309" fill="#555" font-weight="400">3 ≥ 2 이므로 done으로 분기</text>
+  <text x="340" y="384" fill="#b8601f">1 + 1 = 2  (원래 y를 읽음)</text>
+  <text x="340" y="468" fill="#2a7a52">2 − 2 = 0</text>
+  <text x="630" y="468" fill="#2a7a52">3 − 2 = 1</text>
+</g>
+
+<!-- result -->
+<g font-size="14" font-weight="700" text-anchor="middle">
+  <text x="370" y="492" fill="#2a7a52">결과 0 ✓ 기대값과 같음</text>
+  <text x="660" y="492" fill="#2a7a52">결과 1 ✓ 기대값과 같음</text>
+</g>
+</svg>
