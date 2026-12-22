@@ -8,7 +8,7 @@
 - Role: Software Engineer
 - Credentials: OpenJDK Author, Spring AI Contributor, Playwright Contributor
 - LinkedIn: https://www.linkedin.com/in/dev-jonghoonpark
-- GitHub: https://github.com/jonghoonpark
+- GitHub: https://github.com/dev-jonghoonpark
 
 ## Content
 
