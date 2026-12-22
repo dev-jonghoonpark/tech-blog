@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+</defs>
+<rect width="800" height="440" fill="#ffffff"/>
+
+<text x="400" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#222"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">Compile::Optimize</tspan> 순서 (단순화)</text>
+
+<!-- EA frame -->
+<rect x="22" y="168" width="572" height="124" rx="12" fill="#fffaf5" stroke="#f0c9a6" stroke-width="1.2"/>
+<text x="580" y="188" text-anchor="end" font-size="12" font-weight="600" fill="#b8601f">EA 단계 (진전이 있으면 반복)</text>
+
+<!-- connectors -->
+<g stroke="#8a96a3" stroke-width="1.5" fill="none">
+  <!-- row1 -->
+  <line x1="192" y1="96" x2="222" y2="96" marker-end="url(#arr)"/>
+  <line x1="384" y1="96" x2="414" y2="96" marker-end="url(#arr)"/>
+  <line x1="576" y1="96" x2="606" y2="96" marker-end="url(#arr)"/>
+  <!-- row1 -> row2 -->
+  <path d="M688,122 V148 H112 V194" marker-end="url(#arr)"/>
+  <!-- row2 -->
+  <line x1="192" y1="220" x2="222" y2="220" marker-end="url(#arr)"/>
+  <line x1="384" y1="220" x2="414" y2="220" marker-end="url(#arr)"/>
+  <!-- loop back -->
+  <path d="M496,246 V268 H112 V248" stroke="#e8833a" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <!-- row2 -> row3 -->
+  <path d="M576,220 H630 V312 H112 V336" marker-end="url(#arr)"/>
+  <!-- row3 -->
+  <line x1="192" y1="362" x2="222" y2="362" marker-end="url(#arr)"/>
+  <line x1="384" y1="362" x2="414" y2="362" marker-end="url(#arr)"/>
+  <line x1="576" y1="362" x2="606" y2="362" marker-end="url(#arr)"/>
+</g>
+<text x="304" y="284" text-anchor="middle" font-size="11" fill="#b8601f">반복</text>
+
+<!-- boxes -->
+<g stroke-width="1.4">
+  <!-- row1 -->
+  <rect x="32" y="70" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="224" y="70" width="160" height="52" rx="8" fill="#fff" stroke="#e8833a"/>
+  <rect x="416" y="70" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="608" y="70" width="160" height="52" rx="8" fill="#fff" stroke="#e8833a"/>
+  <!-- row2 -->
+  <rect x="32" y="194" width="160" height="52" rx="8" fill="#fdf1e6" stroke="#e8833a" stroke-width="2"/>
+  <rect x="224" y="194" width="160" height="52" rx="8" fill="#fff" stroke="#e8833a"/>
+  <rect x="416" y="194" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <!-- row3 -->
+  <rect x="32" y="336" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="224" y="336" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+  <rect x="416" y="336" width="160" height="52" rx="8" fill="#fff" stroke="#e8833a"/>
+  <rect x="608" y="336" width="160" height="52" rx="8" fill="#f4f6f8" stroke="#c9d1da"/>
+</g>
+
+<g text-anchor="middle" font-size="14" font-weight="700" fill="#222">
+  <!-- row1 -->
+  <text x="112" y="101">파싱</text>
+  <text x="304" y="93">IGVN</text>
+  <text x="496" y="101">인라이닝 · 박싱 제거</text>
+  <text x="688" y="93">IGVN</text>
+  <!-- row2 -->
+  <text x="112" y="215" fill="#b8601f">EA</text>
+  <text x="304" y="217">IGVN</text>
+  <text x="496" y="215">할당 · lock 제거</text>
+  <!-- row3 -->
+  <text x="112" y="367">루프 최적화</text>
+  <text x="304" y="367">CCP</text>
+  <text x="496" y="359">IGVN</text>
+  <text x="688" y="367">매크로 확장 ···</text>
+</g>
+<g text-anchor="middle" font-size="11">
+  <text x="304" y="110" fill="#b8601f">deep revisit</text>
+  <text x="688" y="110" fill="#b8601f">deep revisit · 재번호 후</text>
+  <text x="112" y="233" fill="#b8601f" font-family="SFMono-Regular, Menlo, Consolas, monospace">do_analysis</text>
+  <text x="304" y="234" fill="#b8601f">deep revisit · 필드 load 정리</text>
+  <text x="496" y="233" fill="#777" font-family="SFMono-Regular, Menlo, Consolas, monospace">eliminate_macro_nodes</text>
+  <text x="496" y="376" fill="#b8601f">deep revisit</text>
+</g>
+
+<!-- legend -->
+<rect x="32" y="408" width="28" height="16" rx="4" fill="#fff" stroke="#e8833a" stroke-width="1.4"/>
+<text x="68" y="420" font-size="12" fill="#555"><tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">igvn.optimize(true)</tspan>로 호출되어 JDK 27의 deep revisit(<tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">UseDeepIGVNRevisit</tspan>)가 적용되는 IGVN</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+</defs>
+<rect width="800" height="400" fill="#ffffff"/>
+
+<!-- titles -->
+<g text-anchor="middle">
+  <text x="200" y="34" font-size="16" font-weight="700" fill="#222">ReduceAllocationMerges 없이</text>
+  <text x="200" y="55" font-size="13" fill="#555">p는 두 할당을 합친 Phi다</text>
+  <text x="600" y="34" font-size="16" font-weight="700" fill="#222">ReduceAllocationMerges 후</text>
+  <text x="600" y="55" font-size="13" fill="#555">필드마다 Phi를 따로 만든다</text>
+</g>
+
+<!-- panels -->
+<g fill="#f9fafb" stroke="#dfe4ea" stroke-width="1.2">
+  <rect x="20" y="72" width="360" height="300" rx="10"/>
+  <rect x="420" y="72" width="360" height="300" rx="10"/>
+</g>
+
+<!-- left edges -->
+<g stroke="#8a96a3" stroke-width="1.5" fill="none">
+  <line x1="120" y1="118" x2="185" y2="150" marker-end="url(#arr)"/>
+  <line x1="280" y1="118" x2="215" y2="150" marker-end="url(#arr)"/>
+  <line x1="185" y1="186" x2="140" y2="228" marker-end="url(#arr)"/>
+  <line x1="215" y1="186" x2="260" y2="228" marker-end="url(#arr)"/>
+  <line x1="140" y1="264" x2="188" y2="298" marker-end="url(#arr)"/>
+  <line x1="260" y1="264" x2="212" y2="298" marker-end="url(#arr)"/>
+</g>
+<!-- left nodes -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+  <rect x="45" y="84" width="150" height="34" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="120" y="106" fill="#b8601f">new Point(i, 0)</text>
+  <rect x="205" y="84" width="150" height="34" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="280" y="106" fill="#b8601f">new Point(0, i)</text>
+  <rect x="155" y="152" width="90" height="34" rx="17" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="200" y="174" fill="#222">Phi p</text>
+  <rect x="90" y="230" width="100" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="140" y="252" fill="#222">Load p.x</text>
+  <rect x="210" y="230" width="100" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="260" y="252" fill="#222">Load p.y</text>
+  <rect x="160" y="300" width="80" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="200" y="322" fill="#222">AddI</text>
+</g>
+<text x="200" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#b0302c">객체를 진짜로 만들어 합친다 → 16바이트</text>
+
+<!-- right edges -->
+<g stroke="#8a96a3" stroke-width="1.5" fill="none">
+  <line x1="490" y1="118" x2="520" y2="150" marker-end="url(#arr)"/>
+  <line x1="560" y1="118" x2="540" y2="150" marker-end="url(#arr)"/>
+  <line x1="640" y1="118" x2="660" y2="150" marker-end="url(#arr)"/>
+  <line x1="710" y1="118" x2="680" y2="150" marker-end="url(#arr)"/>
+  <line x1="530" y1="186" x2="588" y2="228" marker-end="url(#arr)"/>
+  <line x1="670" y1="186" x2="612" y2="228" marker-end="url(#arr)"/>
+</g>
+<!-- right nodes -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+  <circle cx="490" cy="101" r="17" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="490" y="106" fill="#222">i</text>
+  <circle cx="560" cy="101" r="17" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="560" y="106" fill="#222">0</text>
+  <circle cx="640" cy="101" r="17" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="640" y="106" fill="#222">0</text>
+  <circle cx="710" cy="101" r="17" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="710" y="106" fill="#222">i</text>
+  <rect x="480" y="152" width="100" height="34" rx="17" fill="#eaf6ec" stroke="#3c9a52" stroke-width="1.4"/>
+  <text x="530" y="174" fill="#2a7a3e">Phi (x)</text>
+  <rect x="620" y="152" width="100" height="34" rx="17" fill="#eaf6ec" stroke="#3c9a52" stroke-width="1.4"/>
+  <text x="670" y="174" fill="#2a7a3e">Phi (y)</text>
+  <rect x="560" y="230" width="80" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="600" y="252" fill="#222">AddI</text>
+</g>
+<text x="600" y="296" text-anchor="middle" font-size="12" fill="#555">각 분기에서 객체 대신 필드 값만 들고 내려온다</text>
+<text x="600" y="316" text-anchor="middle" font-size="12" fill="#777">(Phi의 왼쪽 입력은 짝수 분기, 오른쪽은 홀수 분기)</text>
+<text x="600" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#2a7a3e">할당이 사라진다 → 0바이트</text>
+</svg>

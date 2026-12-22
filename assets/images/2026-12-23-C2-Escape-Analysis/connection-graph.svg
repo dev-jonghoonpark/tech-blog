@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+  <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e8833a"/>
+  </marker>
+</defs>
+<rect width="800" height="470" fill="#ffffff"/>
+
+<!-- code panel -->
+<rect x="20" y="20" width="230" height="370" rx="10" fill="#f9fafb" stroke="#dfe4ea" stroke-width="1.2"/>
+<text x="40" y="50" font-size="14" font-weight="700" fill="#222">코드</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#222">
+  <text x="40" y="90">T a = new T(); <tspan fill="#888">// A1</tspan></text>
+  <text x="40" y="116">T b = new T(); <tspan fill="#888">// A2</tspan></text>
+  <text x="40" y="142">T c = new T(); <tspan fill="#888">// A3</tspan></text>
+  <text x="40" y="168">a.f = b;</text>
+  <text x="40" y="194">sink = a;  <tspan fill="#888">// static</tspan></text>
+  <text x="40" y="220">return c.g;</text>
+</g>
+<g font-size="12" fill="#666">
+  <text x="40" y="270">(1) <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">p = new T()</tspan>  LV -P&gt; JO</text>
+  <text x="40" y="294">(2) <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">p = q</tspan>  LV -D&gt; LV</text>
+  <text x="40" y="318">(3) <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">p.f = q</tspan>  JO -F&gt; OF -D&gt; LV</text>
+  <text x="40" y="342">(4) <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">p = q.f</tspan>  LV -D&gt; OF</text>
+</g>
+
+<g transform="translate(-16,0)">
+
+<text x="520" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#222">connection graph</text>
+
+<!-- edges -->
+<g stroke="#8a96a3" stroke-width="1.5" fill="none">
+  <!-- sink -D-> a -->
+  <line x1="380" y1="98" x2="443" y2="98" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <!-- a -P-> A1 -->
+  <line x1="515" y1="98" x2="590" y2="98" marker-end="url(#arr)"/>
+  <!-- A1 -F-> A1.f -->
+  <line x1="640" y1="118" x2="640" y2="180" marker-end="url(#arr)"/>
+  <!-- A1.f -D-> b -->
+  <line x1="600" y1="218" x2="500" y2="270" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <!-- b -P-> A2 -->
+  <line x1="515" y1="290" x2="590" y2="290" marker-end="url(#arr)"/>
+  <!-- c -P-> A3 -->
+  <line x1="515" y1="370" x2="590" y2="370" marker-end="url(#arr)"/>
+</g>
+<!-- resolved deferred: A1.f -P-> A2 -->
+<line x1="640" y1="218" x2="640" y2="268" stroke="#e8833a" stroke-width="1.6" stroke-dasharray="2 3" marker-end="url(#arrO)"/>
+<text x="652" y="248" font-size="11" fill="#b8601f">Deferred 해소 후 P</text>
+
+<!-- edge labels -->
+<g font-size="11" font-weight="700" text-anchor="middle" fill="#555">
+  <circle cx="411" cy="98" r="9" fill="#fff" stroke="#c9d1da"/><text x="411" y="102">D</text>
+  <circle cx="552" cy="98" r="9" fill="#fff" stroke="#c9d1da"/><text x="552" y="102">P</text>
+  <circle cx="640" cy="149" r="9" fill="#fff" stroke="#c9d1da"/><text x="640" y="153">F</text>
+  <circle cx="550" cy="244" r="9" fill="#fff" stroke="#c9d1da"/><text x="550" y="248">D</text>
+  <circle cx="552" cy="290" r="9" fill="#fff" stroke="#c9d1da"/><text x="552" y="294">P</text>
+  <circle cx="552" cy="370" r="9" fill="#fff" stroke="#c9d1da"/><text x="552" y="374">P</text>
+</g>
+
+<!-- nodes -->
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" text-anchor="middle">
+  <!-- sink : field (GlobalEscape) -->
+  <rect x="290" y="80" width="90" height="36" rx="3" fill="#fdecec" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="335" y="103" fill="#b0302c">sink</text>
+  <!-- LocalVars -->
+  <rect x="445" y="80" width="70" height="36" rx="18" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="480" y="103" fill="#222">a</text>
+  <rect x="445" y="272" width="70" height="36" rx="18" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="480" y="295" fill="#222">b</text>
+  <rect x="445" y="352" width="70" height="36" rx="18" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="480" y="375" fill="#222">c</text>
+  <!-- JavaObjects -->
+  <rect x="592" y="78" width="96" height="40" rx="5" fill="#fdecec" stroke="#d9534f" stroke-width="1.6"/>
+  <text x="640" y="103" fill="#b0302c">A1</text>
+  <rect x="592" y="270" width="96" height="40" rx="5" fill="#fdecec" stroke="#d9534f" stroke-width="1.6"/>
+  <text x="640" y="295" fill="#b0302c">A2</text>
+  <rect x="592" y="350" width="96" height="40" rx="5" fill="#eaf6ec" stroke="#3c9a52" stroke-width="1.6"/>
+  <text x="640" y="375" fill="#2a7a3e">A3</text>
+  <!-- Field A1.f -->
+  <rect x="600" y="182" width="80" height="36" rx="3" fill="#fdecec" stroke="#d9534f" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="640" y="205" fill="#b0302c" font-size="13">A1.f</text>
+</g>
+<text x="335" y="134" text-anchor="middle" font-size="11" fill="#777">static 필드</text>
+
+<!-- escape state tags -->
+<g font-size="12" font-weight="700">
+  <text x="698" y="102" fill="#b0302c">GlobalEscape</text>
+  <text x="698" y="294" fill="#b0302c">GlobalEscape</text>
+  <text x="698" y="374" fill="#2a7a3e">NoEscape</text>
+</g>
+
+<!-- legend -->
+<g font-size="12" fill="#555">
+  <rect x="290" y="404" width="28" height="16" rx="8" fill="#f4f6f8" stroke="#9aa5b1"/>
+  <text x="324" y="416">LocalVar</text>
+  <rect x="396" y="404" width="28" height="16" rx="3" fill="#f4f6f8" stroke="#9aa5b1"/>
+  <text x="430" y="416">JavaObject</text>
+  <rect x="516" y="404" width="28" height="16" rx="2" fill="#f4f6f8" stroke="#9aa5b1" stroke-dasharray="4 3"/>
+  <text x="550" y="416">Field</text>
+  <line x1="606" y1="412" x2="636" y2="412" stroke="#8a96a3" stroke-width="1.5"/>
+  <text x="642" y="416">P, F</text>
+  <line x1="686" y1="412" x2="716" y2="412" stroke="#8a96a3" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="722" y="416">D</text>
+</g>
+</g>
+
+<!-- footer -->
+<text x="400" y="446" text-anchor="middle" font-size="13" fill="#444">GlobalEscape인 <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">sink</tspan>에서 닿는 A1이 GlobalEscape가 되고, A1의 필드 f를 거쳐 닿는 A2도 GlobalEscape가 된다.</text>
+<text x="400" y="464" text-anchor="middle" font-size="13" fill="#444">어디서도 닿지 않는 A3만 NoEscape로 남아 최적화 대상이 된다.</text>
+</svg>

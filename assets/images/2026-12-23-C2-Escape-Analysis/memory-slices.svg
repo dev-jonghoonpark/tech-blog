@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" font-family="-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#8a96a3"/>
+  </marker>
+  <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e8833a"/>
+  </marker>
+</defs>
+<rect width="800" height="340" fill="#ffffff"/>
+
+<!-- titles -->
+<g text-anchor="middle">
+  <text x="200" y="34" font-size="16" font-weight="700" fill="#222">EA 전</text>
+  <text x="200" y="55" font-size="13" fill="#555">모든 Point의 x가 slice 하나를 같이 쓴다</text>
+  <text x="600" y="34" font-size="16" font-weight="700" fill="#222">split_unique_types 후</text>
+  <text x="600" y="55" font-size="13" fill="#555">인스턴스마다 slice가 따로 생긴다</text>
+</g>
+
+<!-- panels -->
+<g fill="#f9fafb" stroke="#dfe4ea" stroke-width="1.2">
+  <rect x="20" y="72" width="360" height="226" rx="10"/>
+  <rect x="420" y="72" width="360" height="226" rx="10"/>
+</g>
+
+<!-- left: one shared slice -->
+<text x="40" y="98" font-size="12" font-weight="600" fill="#555">slice: Point.x</text>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+  <rect x="100" y="110" width="200" height="34" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="200" y="132" fill="#b8601f">Store p1.x ← 1</text>
+  <rect x="100" y="170" width="200" height="34" rx="5" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="200" y="192" fill="#222">Store p2.x ← 3</text>
+  <rect x="100" y="230" width="200" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="200" y="252" fill="#222">Load p1.x</text>
+</g>
+<g stroke="#8a96a3" stroke-width="1.5">
+  <line x1="200" y1="144" x2="200" y2="168" marker-end="url(#arr)"/>
+  <line x1="200" y1="204" x2="200" y2="228" marker-end="url(#arr)"/>
+</g>
+<text x="200" y="284" text-anchor="middle" font-size="12" fill="#777">load가 p2의 store를 지나 거슬러 올라가야 한다</text>
+
+<!-- right: per-instance slices -->
+<text x="510" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#555">slice: p1의 x</text>
+<text x="690" y="98" text-anchor="middle" font-size="12" font-weight="600" fill="#555">slice: p2의 x</text>
+<line x1="600" y1="88" x2="600" y2="284" stroke="#dfe4ea" stroke-width="1.2" stroke-dasharray="4 4"/>
+<g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+  <rect x="440" y="110" width="140" height="34" rx="5" fill="#fdf1e6" stroke="#e8833a" stroke-width="1.4"/>
+  <text x="510" y="132" fill="#b8601f">Store p1.x ← 1</text>
+  <rect x="440" y="230" width="140" height="34" rx="5" fill="#fff" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="510" y="252" fill="#222">Load p1.x</text>
+  <rect x="620" y="110" width="140" height="34" rx="5" fill="#f4f6f8" stroke="#9aa5b1" stroke-width="1.4"/>
+  <text x="690" y="132" fill="#222">Store p2.x ← 3</text>
+</g>
+<line x1="510" y1="144" x2="510" y2="228" stroke="#e8833a" stroke-width="1.6" marker-end="url(#arrO)"/>
+<text x="520" y="186" font-size="12" fill="#b8601f">바로 앞 store</text>
+<text x="510" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#b8601f">→ 상수 1로 바뀐다</text>
+
+<!-- footer -->
+<text x="400" y="326" text-anchor="middle" font-size="13" fill="#444">객체를 읽는 load가 모두 값으로 바뀌면 할당을 쓰는 곳이 사라지고, 할당 자체를 지울 수 있다.</text>
+</svg>
