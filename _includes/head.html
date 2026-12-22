@@ -21,14 +21,13 @@
   </script>
 
   {% seo title=false %}
-  {% if page.draft or page.noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+  {% if page.draft or page.noindex %}<meta name="robots" content="noindex, {% if page.robots_follow %}follow{% else %}nofollow{% endif %}" />{% endif %}
 
   <title>
-    {% if page.tag or page.title %} {% if page.tag %} {{ page.tag | escape }} {%
-    else %} {{ page.title | escape }} {% endif %} - {% endif %} {% if paginator
+    {% if page.title %} {{ page.title | escape }} - {% endif %} {% if paginator
     and paginator.page and paginator.total_pages > 1 and paginator.page > 1 %}
     Page {{ paginator.page }} of {{ paginator.total_pages }} - {% endif %} {{
-    site.title | escape }} {% unless page.tag or page.title %} - {{
+    site.title | escape }} {% unless page.title %} - {{
     site.description | escape }} {% endunless %}
   </title>
 

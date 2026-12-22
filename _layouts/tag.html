@@ -3,13 +3,121 @@ layout: default
 sitemap: false
 ---
 
-<section class="posts">
-<h1>Tag #{{page.tag}}</h1>
+<style>
+  .tag-page .breadcrumb {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+  }
+
+  .tag-page .breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+  }
+
+  .tag-page .breadcrumb a:hover {
+    color: #000;
+    text-decoration: underline;
+  }
+
+  .tag-page .lead {
+    color: #4b5563;
+    margin-bottom: 1.5rem;
+  }
+
+  .tag-page h2 {
+    font-size: 1.1rem;
+    margin: 2.5rem 0 1rem 0;
+  }
+
+  .tag-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag-chips a {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .tag-chips a:hover {
+    border-color: #111;
+    background-color: #f9fafb;
+  }
+
+  .tag-chips .count {
+    color: #9ca3af;
+    margin-left: 0.25rem;
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+
+<section class="posts tag-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a> / <a href="/tags">Tags</a> / <span aria-current="page">{{ page.tag }}</span>
+  </nav>
+  <h1>#{{ page.tag }}</h1>
+  <p class="lead">'{{ page.tag }}' 태그가 붙은 글 {{ page.tag_count }}개를 최신순으로 정리했습니다.</p>
+
   <ul>
-    {% for post in site.posts %}
-    {% if post.tags contains page.tag %}
-    <li><a class="post" href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d-%Y" }}</time></li>
-    {% endif %}
+    {% for post in site.tags[page.tag] %}
+    <li>
+      <a class="post" href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+    </li>
     {% endfor %}
   </ul>
+
+  {% if page.related_tags.size > 0 %}
+  <h2>함께 쓰인 태그</h2>
+  <ul class="tag-chips">
+    {% for t in page.related_tags %}
+    <li><a href="{{ t.url }}">{{ t.name }}<span class="count">{{ t.count }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  <p style="margin-top: 2rem"><a href="/tags">← 전체 태그 보기</a></p>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": {{ page.title | jsonify }},
+        "description": {{ page.description | jsonify }},
+        "url": "{{ site.url }}{{ page.url }}",
+        "inLanguage": "ko",
+        "isPartOf": { "@type": "WebSite", "name": {{ site.title | jsonify }}, "url": "{{ site.url }}/" },
+        "about": { "@type": "Thing", "name": {{ page.tag | jsonify }} },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": {{ page.tag_count }},
+          "itemListElement": [
+            {% for post in site.tags[page.tag] limit: 30 %}
+            { "@type": "ListItem", "position": {{ forloop.index }}, "url": "{{ site.url }}{{ post.url }}", "name": {{ post.title | jsonify }} }{% unless forloop.last %},{% endunless %}
+            {% endfor %}
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+          { "@type": "ListItem", "position": 2, "name": "Tags", "item": "{{ site.url }}/tags" },
+          { "@type": "ListItem", "position": 3, "name": {{ page.tag | jsonify }} }
+        ]
+      }
+    ]
+  }
+  </script>
 </section>
