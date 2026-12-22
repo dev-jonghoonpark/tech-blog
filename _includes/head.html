@@ -21,7 +21,7 @@
   </script>
 
   {% seo title=false %}
-  {% if page.draft %}<meta name="robots" content="noindex, nofollow" />{% endif %}
+  {% if page.draft or page.noindex %}<meta name="robots" content="noindex, nofollow" />{% endif %}
 
   <title>
     {% if page.tag or page.title %} {% if page.tag %} {{ page.tag | escape }} {%

@@ -11,6 +11,8 @@
 #    - 페이지와 이미지 폴더(assets/images/<글 파일명>/)를 precache 목록에서 뺀다.
 #    - service-worker.js 앞에 self.__draftPaths를 넣고, service-worker.js(소스)가
 #      이 경로들을 NetworkOnly + cache: 'no-store'로 처리한다.
+# 5. 목록: _pages/draft.md(/draft)가 draft_posts 컬렉션을 모아 보여 준다. 네비게이션에는
+#    없고, robots.txt의 Disallow와 noindex로 수집을 막는다. 이 페이지도 캐시하지 않는다.
 
 module DraftPosts
   def self.paths(site)
@@ -21,15 +23,22 @@ end
 Jekyll::Hooks.register :site, :post_read do |site|
   drafts, published = site.posts.docs.partition { |doc| doc.data["draft"] }
   DraftPosts.paths(site).clear
-  next if drafts.empty?
-
-  site.posts.docs.replace(published)
-
-  hidden = site.collections["draft_posts"] ||= Jekyll::Collection.new(site, "draft_posts")
-  hidden.docs.clear
 
   pwa = (site.config["pwa"] ||= {})
   ignores = (pwa["precache_glob_ignores"] ||= [])
+
+  # 초안 목록 페이지(_pages/draft.md)도 초안이 생기고 빠질 때마다 바뀌므로 캐시하지 않는다.
+  ignores.push("draft.html")
+  DraftPosts.paths(site).push("/draft")
+
+  hidden = site.collections["draft_posts"] ||= Jekyll::Collection.new(site, "draft_posts")
+  hidden.docs.clear
+  if drafts.empty?
+    ignores.uniq!
+    next
+  end
+
+  site.posts.docs.replace(published)
 
   drafts.each do |doc|
     doc.data["sitemap"] = false
