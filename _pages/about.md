@@ -1,10 +1,8 @@
 ---
 layout: page
-title: About
+title: 박종훈 (Jonghoon Park)
 permalink: /about
 ---
-
-# 박종훈 (Jonghoon Park)
 
 소프트웨어 엔지니어. 공부하고 경험한 것을 기록합니다.
 

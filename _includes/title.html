@@ -2,5 +2,5 @@
   <div class="mobile menu-button">
     <img src="/assets/icons/menu.svg" alt="mobile menu button" width="24" height="24">
  </div>
-  <a href="/">{{ site.title }}</a>
+  {% if page.url == "/" %}<h1><a href="/">{{ site.title }}</a></h1>{% else %}<a href="/">{{ site.title }}</a>{% endif %}
 </div>

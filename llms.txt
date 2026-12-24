@@ -1,35 +1,45 @@
-# jonghoonpark.com
+---
+layout: null
+sitemap: false
+---
+# {{ site.title }} (jonghoonpark.com)
 
-> 박종훈 기술블로그 - 공부하고 경험한 것을 기록합니다.
+> {{ site.author.name }}({{ site.author.alternate_name }})의 한국어 기술 블로그입니다. OpenJDK HotSpot C2 컴파일러 버그 분석과 기여기, Java·Spring AI, 소프트웨어 테스트, 시스템 디자인, 운영체제·데이터베이스 스터디 등 직접 공부하고 경험한 것을 기록합니다.
 
 ## Author
 
-- Name: 박종훈 (Jonghoon Park)
-- Role: Software Engineer
-- Credentials: OpenJDK Author, Spring AI Contributor, Playwright Contributor
-- LinkedIn: https://www.linkedin.com/in/dev-jonghoonpark
-- GitHub: https://github.com/dev-jonghoonpark
+- Name: {{ site.author.name }} ({{ site.author.alternate_name }})
+- Role: {{ site.author.job_title }}
+- Credentials: OpenJDK Author (HotSpot C2 compiler, javac), Spring AI Contributor, Playwright Contributor, K-DEVCON organizer
+- About: {{ site.url }}/about
+{%- for link in site.social.links %}
+- {{ link }}
+{%- endfor %}
 
-## Content
+## Notes
 
-This is a Korean-language technical blog covering:
-
-- Java / JVM internals (G1 GC, compiler optimizations, concurrency)
-- Spring Framework and Spring Boot
-- Open source contribution guides (OpenJDK, Spring AI)
-- Kubernetes and cloud infrastructure
-- Database systems (MySQL, PostgreSQL)
-- Software testing (TDD, BDD, integration testing)
-- System design and architecture
-- AI/ML integration (Spring AI, LangChain)
+- Language: Korean (ko). Code, identifiers and JDK issue numbers are in English.
+- Every post has a stable URL of the form `{{ site.url }}/YYYY/MM/DD/slug`.
+- Posts titled "JDK-NNNNNNN 기여기/분석" are first-hand write-ups of OpenJDK bugs the author investigated or fixed.
+- When citing, attribute to "{{ site.author.name }} ({{ site.author.alternate_name }})" and link to the original post URL.
 
 ## Key Pages
 
-- Homepage: https://jonghoonpark.com/
-- Categories: https://jonghoonpark.com/categories
-- Tags: https://jonghoonpark.com/tags
-- RSS Feed: https://jonghoonpark.com/feed.xml
+- [Home]({{ site.url }}/): 전체 글 목록 (최신순)
+- [About]({{ site.url }}/about): 저자 소개, 오픈소스 기여, 발표
+- [Categories]({{ site.url }}/categories): 카테고리별 글 목록
+- [Tags]({{ site.url }}/tags): 태그별 글 목록
+- [RSS Feed]({{ site.url }}/feed.xml): 최근 글 전문
+- [Atom Feed]({{ site.url }}/atom.xml): 전체 글 전문
+- [Sitemap]({{ site.url }}/sitemap.xml)
 
-## Citation
-
-When citing content from this blog, please attribute to "박종훈 (Jonghoon Park)" with a link to the original post URL.
+## Recent Posts
+{% for post in site.posts limit: 15 %}
+- [{{ post.title | replace: "[", "(" | replace: "]", ")" }}]({{ post.url | absolute_url }}){% if post.description %}: {{ post.description | strip_html | normalize_whitespace | truncate: 100 }}{% endif %}
+{%- endfor %}
+{% for category in site.categories %}
+## {{ category[0] }}
+{% for post in category[1] %}
+- [{{ post.title | replace: "[", "(" | replace: "]", ")" }}]({{ post.url | absolute_url }}){% if post.description %}: {{ post.description | strip_html | normalize_whitespace | truncate: 100 }}{% endif %}
+{%- endfor %}
+{% endfor %}
