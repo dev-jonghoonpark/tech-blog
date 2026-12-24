@@ -9,17 +9,17 @@ categories:
 - "스터디-테스트"
 - "스터디-자동화"
 tags:
-- "jenkins"
+- "Jenkins"
 - "pipeline"
 - "git"
 - "checkout"
-- "docker"
+- "Docker"
 - "network"
 - "bridge"
 - "docker cli"
 - "test container"
-- "gradle"
-- "mysql"
+- "Gradle"
+- "MySQL"
 date: "2024-01-18 14:30:00 +0000"
 toc: true
 image:

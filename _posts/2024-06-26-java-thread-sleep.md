@@ -8,9 +8,9 @@ categories:
 - "스터디-자바"
 - "개발"
 tags:
-- "java"
+- "Java"
 - "자바"
-- "thread"
+- "Thread"
 - "runnable"
 - "sleep"
 date: "2024-06-26 04:00:00 +0000"

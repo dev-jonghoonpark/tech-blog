@@ -10,7 +10,7 @@ categories:
 - "스터디-자바"
 tags:
 - "자바"
-- "java"
+- "Java"
 - "임의 정밀도"
 - "arbitrary-precision"
 - "primitive"

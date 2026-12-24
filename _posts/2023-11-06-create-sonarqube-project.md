@@ -7,7 +7,7 @@ description: "소나큐브 프로젝트 설정과 정적 분석 진행 방법을
 categories:
 - "스터디-테스트"
 tags:
-- "Sonarqube"
+- "SonarQube"
 - "소나큐브"
 - "Java"
 - "Gradle"

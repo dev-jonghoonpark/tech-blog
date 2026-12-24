@@ -13,7 +13,7 @@ tags:
 - "Cache"
 - "hardware"
 - "windows"
-- "ubuntu"
+- "Ubuntu"
 - "mac"
 date: "2024-03-15 14:35:00 +0000"
 toc: true

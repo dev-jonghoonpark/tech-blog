@@ -10,7 +10,7 @@ categories:
 - "스터디-자바"
 - "개발"
 tags:
-- "java"
+- "Java"
 - "자바"
 - "reference"
 - "참조"

@@ -14,6 +14,8 @@ tags:
   - "이벤트 기반 아키텍처"
 date: "2026-04-01 09:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-04-01-outbox-cdc-insert-and-delete.jpg"
 ---
 
 ## 발단: INSERT 직후 DELETE?

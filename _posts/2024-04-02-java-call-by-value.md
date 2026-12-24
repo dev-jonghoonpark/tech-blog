@@ -8,7 +8,7 @@ categories:
 - "스터디-자바"
 tags:
 - "자바"
-- "java"
+- "Java"
 - "call by value"
 - "reference"
 - "pointer"

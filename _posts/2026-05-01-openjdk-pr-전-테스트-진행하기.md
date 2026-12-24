@@ -12,6 +12,8 @@ tags:
   - "GitHub Actions"
 date: "2026-05-01 00:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-05-01-openjdk-pr-전-테스트-진행하기.jpg"
 ---
 
 ## 내 아키텍처 외의 플랫폼은 어떻게 테스트하지?

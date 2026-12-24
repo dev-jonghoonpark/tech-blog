@@ -10,7 +10,7 @@ categories:
 tags:
 - "mongodb"
 - "docker docker compose"
-- "compose"
+- "Compose"
 - "env"
 - "authSource"
 - "admin"

@@ -7,18 +7,18 @@ description: "구글의 AI 프로젝트인 Vertex AI와 Gemini를 소개하며, 
 categories:
 - "AI"
 tags:
-- "langchain"
-- "spring"
-- "java"
+- "LangChain"
+- "Spring"
+- "Java"
 - "gemini"
-- "google"
+- "Google"
 - "vertex ai"
 - "AI Studio"
 - "palm"
 - "gemma"
 - "구글"
 - "제미나이"
-- "spring ai"
+- "Spring AI"
 date: "2024-06-20 11:30:00 +0000"
 toc: true
 image:

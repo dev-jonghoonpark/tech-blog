@@ -8,7 +8,7 @@ description: "Github Action에서 deprecated 경고를 제거하기 위해, 기�
 categories:
 - "개발"
 tags:
-- "Github Action"
+- "GitHub Action"
 - "create-release"
 - "upload-release-asset"
 - "workflow"

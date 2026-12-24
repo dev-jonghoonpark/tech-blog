@@ -7,9 +7,9 @@ description: "조인과 서브쿼리의 사용에 대한 최적의 선택을 다
 categories:
 - "스터디-데이터베이스"
 tags:
-- "DATABASE"
+- "Database"
 - "SQL"
-- "Join"
+- "JOIN"
 - "Join Performance"
 - "Performance"
 - "Subquery"

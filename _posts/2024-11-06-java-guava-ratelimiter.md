@@ -9,10 +9,10 @@ categories:
 - "개발"
 - "스터디-자바"
 tags:
-- "java"
+- "Java"
 - "guava"
 - "rate"
-- "rate limit"
+- "Rate Limit"
 - "api"
 - "api call"
 - "RateLimiter"

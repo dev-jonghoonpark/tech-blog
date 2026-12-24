@@ -10,7 +10,7 @@ categories:
 - "스터디-테스트"
 - "스터디-자동화"
 tags:
-- "Sonarqube"
+- "SonarQube"
 - "소나큐브"
 - "Jenkins"
 - "CI/CD"
@@ -21,7 +21,7 @@ tags:
 - "cron"
 - "nodejs"
 - "sonar scanner"
-- "gradle"
+- "Gradle"
 - "build.gradle"
 - "build"
 date: "2023-11-07 13:30:00 +0000"

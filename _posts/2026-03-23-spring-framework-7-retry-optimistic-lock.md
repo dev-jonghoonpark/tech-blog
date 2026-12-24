@@ -13,6 +13,8 @@ tags:
   - "동시성"
 date: "2026-03-23 02:30:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-03-23-spring-framework-7-retry-optimistic-lock.jpg"
 ---
 
 ## 동시에 같은 게시글을 수정하면?

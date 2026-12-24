@@ -9,7 +9,7 @@ categories:
 - "행사"
 tags:
 - "GDG"
-- "devfest"
+- "DevFest"
 - "Google"
 - "Google developer"
 - "GDG Songdo"

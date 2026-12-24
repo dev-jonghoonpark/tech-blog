@@ -13,6 +13,8 @@ tags:
   - "yaml"
   - "yml"
 date: "2025-07-27 13:00:00 +0900"
+image:
+  path: "/assets/thumbnails/2025-07-27-mysql-compose.jpg"
 ---
 
 기록을 위해 남겨두는 자주 사용하는 mysql docker compose yaml.

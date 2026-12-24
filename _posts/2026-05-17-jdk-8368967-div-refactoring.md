@@ -12,6 +12,8 @@ tags:
   - "리팩토링"
 date: "2026-05-17 12:00:00"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-05-17-jdk-8368967-div-refactoring.jpg"
 ---
 
 이 글은 OpenJDK 이슈 [JDK-8368967](https://bugs.openjdk.org/browse/JDK-8368967)에 대한 작업 내용을 정리한 것이다.

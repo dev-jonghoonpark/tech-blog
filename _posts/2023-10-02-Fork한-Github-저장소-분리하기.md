@@ -11,7 +11,7 @@ tags:
 - "블로그"
 - "깃헙"
 - "Fork"
-- "Github"
+- "GitHub"
 - "잔디심기"
 - "Commit"
 - "저장소 분리"

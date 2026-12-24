@@ -21,6 +21,8 @@ tags:
   - "Megakernel"
 date: "2026-11-22 19:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-11-22-pytorch-korea-deep-dive-후기.jpg"
 ---
 
 2026년 11월 22일(일)에 열린 PyTorch Korea Deep Dive에 다녀왔다. 전날 [PyTorch Day Korea 2026](/2026/11/21/pytorch-day-korea-2026-후기)에 이어 이틀 연속이다.

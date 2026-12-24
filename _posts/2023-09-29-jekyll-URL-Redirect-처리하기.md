@@ -15,13 +15,13 @@ tags:
 - "지킬"
 - "리다이렉트"
 - "Blog"
-- "Wordpress"
-- "Github"
-- "Github Pages"
+- "WordPress"
+- "GitHub"
+- "GitHub Pages"
 - "Jekyll"
 - "Redirect"
 - "301 Moved Permanently"
-- "github action"
+- "GitHub Action"
 date: "2023-09-28 16:00:00 +0000"
 toc: true
 image:

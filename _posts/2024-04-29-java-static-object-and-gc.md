@@ -11,7 +11,7 @@ categories:
 - "개발"
 tags:
 - "자바"
-- "java"
+- "Java"
 - "permgem"
 - "metaspace"
 - "static"

@@ -9,7 +9,7 @@ categories:
 - "개발"
 tags:
 - "아이폰"
-- "ios"
+- "iOS"
 - "애플"
 - "apple"
 - "pod"

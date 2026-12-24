@@ -10,14 +10,14 @@ categories:
 - "Playwright"
 tags:
 - "Playwright"
-- "token"
+- "Token"
 - "session"
 - "cookie"
 - "local storage"
 - "session storage"
 - "state"
-- "python"
-- "login"
+- "Python"
+- "Login"
 - "auth"
 date: "2023-09-11 03:00:00 +0000"
 toc: true

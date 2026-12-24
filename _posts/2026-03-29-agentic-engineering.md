@@ -18,6 +18,8 @@ tags:
 date: "2026-03-29 14:50:00"
 permalink: "/2026/03/29/agentic-engineering"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-03-29-agentic-engineering.jpg"
 ---
 
 발표 했던 내용을 AI로 내용을 정리하여 기록으로 남깁니다. AI로 정리하여 일부 내용은 발표했던 내용과 다를 수 있고, 생략된 부분이 많을 수 있습니다.

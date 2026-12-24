@@ -9,8 +9,8 @@ categories:
 - "스터디-인프라"
 - "개발"
 tags:
-- "k8s"
-- "kubernetes"
+- "K8s"
+- "Kubernetes"
 - "microk8s"
 - "on-premises"
 - "pod"

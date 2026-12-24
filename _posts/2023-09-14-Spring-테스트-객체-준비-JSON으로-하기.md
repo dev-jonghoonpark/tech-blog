@@ -10,7 +10,7 @@ categories:
 tags:
 - "Spring"
 - "Java"
-- "json"
+- "JSON"
 - "jackson"
 - "스프링"
 - "테스트"

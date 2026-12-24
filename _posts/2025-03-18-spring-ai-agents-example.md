@@ -18,7 +18,7 @@ tags:
   - "Serp"
   - "Tool"
   - "Tool Calling"
-  - "Langchain"
+  - "LangChain"
   - "LangGraph"
   - "Google Search"
   - "Google Search API"

@@ -18,7 +18,7 @@ tags:
   - "Publisher"
   - "Subscriber"
   - "Subscribe"
-  - "cache"
+  - "Cache"
   - "evict"
 date: "2025-04-17 06:00:00 +0000"
 toc: true

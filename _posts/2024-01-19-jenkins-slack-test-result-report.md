@@ -10,10 +10,10 @@ categories:
 - "스터디-테스트"
 - "스터디-자동화"
 tags:
-- "jenkins"
+- "Jenkins"
 - "pipeline"
 - "slack"
-- "bot"
+- "Bot"
 - "notification"
 - "workspace"
 - "multithread"

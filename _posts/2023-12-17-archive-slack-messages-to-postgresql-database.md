@@ -11,7 +11,7 @@ categories:
 - "스터디-테스트"
 tags:
 - "slack"
-- "bot"
+- "Bot"
 - "PostgreSQL"
 - "pg"
 - "socket mode"

@@ -7,6 +7,8 @@ tags: [binary search, SIMD, 알고리즘, 성능 최적화, 번역]
 date: 2026-05-16 18:00:00 +0900
 toc: true
 math: true
+image:
+  path: "/assets/thumbnails/2026-05-16-you-can-beat-the-binary-search.jpg"
 ---
 
 > 이 글은 Daniel Lemire의 [You can beat the binary search](https://lemire.me/blog/2026/04/27/you-can-beat-the-binary-search/)를 요약 번역한 글이다.
