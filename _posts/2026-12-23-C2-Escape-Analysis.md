@@ -146,33 +146,33 @@ EA 결과는 다른 곳에도 쓰인다. 탈출하지 않는 객체 두 개를 `
 record Point(int x, int y) {}
 static class Counter { int value; }
 
-// 1. 탈출하지 않는 record
+// 1. noEscape: 탈출하지 않는 record
 static int noEscape(int i) {
     Point p = new Point(i, i + 1);
     return p.x() + p.y();
 }
 
-// 2. 루프 안에서 필드를 계속 고치는 객체
+// 2. loopCounter: 루프 안에서 필드를 계속 고치는 객체
 static int loopCounter(int n) {
     Counter c = new Counter();
     for (int i = 0; i < (n & 7); i++) c.value += i;
     return c.value;
 }
 
-// 3. 다른 메서드에 인자로 넘김
+// 3. passToCallee: 다른 메서드에 인자로 넘김
 static int callee(Point p) { return p.x() + p.y(); }
 static int passToCallee(int i) {
     Point p = new Point(i, i + 1);
     return callee(p);
 }
 
-// 4. 분기에서 서로 다른 객체가 합쳐짐
+// 4. merge: 분기에서 서로 다른 객체가 합쳐짐
 static int merge(int i) {
     Point p = ((i & 1) == 0) ? new Point(i, 0) : new Point(0, i);
     return p.x() + p.y();
 }
 
-// 5. 밖으로 나감
+// 5. globalEscape: 밖으로 나감
 static Object sink;
 static int globalEscape(int i) {
     Point p = new Point(i, i + 1);
@@ -181,30 +181,51 @@ static int globalEscape(int i) {
 }
 ```
 
-Temurin 27.0.0 (macOS aarch64)에서 잰 결과다. 단위는 호출 한 번당 바이트이고 이 환경에서 `Point`나 `Counter` 하나는 16바이트다.
+메서드마다 보려는 것이 다르다.
 
-| 옵션                                 | noEscape | loopCounter | passToCallee | merge | globalEscape |
-| ------------------------------------ | -------- | ----------- | ------------ | ----- | ------------ |
-| 기본                                 | 0        | 0           | 0            | 0     | 16           |
-| `callee` 인라인 금지                 | 0        | 0           | **16**       | 0     | 16           |
-| `-XX:-DoEscapeAnalysis`              | **16**   | **16**      | **16**       | **16** | 16          |
-| `-XX:-EliminateAllocations`          | 0        | **16**      | 0            | **16** | 16          |
-| `-XX:-ReduceAllocationMerges`        | 0        | 0           | 0            | **16** | 16          |
+| 메서드            | 무엇을 보려는가                                          |
+| ----------------- | -------------------------------------------------------- |
+| 1. `noEscape`     | 가장 단순한 경우. 객체를 만들고 바로 읽고 버린다         |
+| 2. `loopCounter`  | 필드 값이 루프를 돌며 계속 바뀐다                        |
+| 3. `passToCallee` | 객체를 다른 메서드에 넘긴다                              |
+| 4. `merge`        | 분기마다 다른 객체를 만들어 변수 하나에 담는다           |
+| 5. `globalEscape` | static 필드에 저장해 객체를 밖으로 내보낸다              |
 
-`callee` 인라인 금지는 `-XX:CompileCommand=dontinline,EACases::callee`, `ReduceAllocationMerges`는 diagnostic 플래그라서 `-XX:+UnlockDiagnosticVMOptions`를 함께 줬다.
+이 다섯 메서드를 아래 옵션을 바꿔 가며 돌렸다.
 
-하나씩 보자.
+| 옵션                          | 무엇을 끄나                                                    |
+| ----------------------------- | -------------------------------------------------------------- |
+| 기본                          | 아무것도 끄지 않는다                                           |
+| `callee` 인라인 금지          | `callee` 인라인만 막는다. EA는 켜져 있다                       |
+| `-XX:-DoEscapeAnalysis`       | EA 전체. 탈출 여부 분석부터 하지 않는다                        |
+| `-XX:-EliminateAllocations`   | 분석 결과로 할당을 없애는 단계(scalar replacement)만. 분석은 한다 |
+| `-XX:-ReduceAllocationMerges` | 분기에서 합쳐지는 객체를 쪼개는 기능만                         |
 
-- **기본**: 밖으로 나가는 `globalEscape`만 할당이 남는다. 나머지는 모두 사라졌다.
-- **`-XX:-DoEscapeAnalysis`**: EA를 끄면 모든 경우에 할당이 생긴다.
-- **`callee` 인라인 금지**: `passToCallee`만 할당이 생긴다. 아래에서 자세히 다룬다.
-- **`-XX:-ReduceAllocationMerges`**: `merge`만 할당이 생긴다. 이것도 아래에서 다룬다.
+`callee` 인라인 금지는 `-XX:CompileCommand=dontinline,EACases::callee`로 했다. `ReduceAllocationMerges`는 diagnostic 플래그라서 `-XX:+UnlockDiagnosticVMOptions`를 함께 줬다.
+
+Temurin 27.0.0 (macOS aarch64)에서 잰 결과다. 칸의 숫자는 호출 한 번당 할당한 바이트다. 이 환경에서 `Point`나 `Counter` 하나가 16바이트이므로 0이면 할당이 사라진 것이고, 16이면 객체 하나가 실제로 만들어진 것이다. 굵게 표시한 칸은 기본과 달라진 곳이다.
+
+| 옵션                          | 1.<br>noEscape | 2.<br>loopCounter | 3.<br>passToCallee | 4.<br>merge | 5.<br>globalEscape |
+| ----------------------------- | ----------- | -------------- | --------------- | -------- | --------------- |
+| 기본                          | 0           | 0              | 0               | 0        | 16              |
+| `callee` 인라인 금지          | 0           | 0              | **16**          | 0        | 16              |
+| `-DoEscapeAnalysis`       | **16**      | **16**         | **16**          | **16**   | 16              |
+| `-EliminateAllocations`   | 0           | **16**         | 0               | **16**   | 16              |
+| `-ReduceAllocationMerges` | 0           | 0              | 0               | **16**   | 16              |
+
+한 줄씩 보자.
+
+- **기본**: `globalEscape`만 16이다. 객체가 static 필드로 나가니 EA가 할 수 있는 게 없고, 이 열은 어떤 옵션에서도 16이다. 나머지 네 메서드는 모두 0이다.
+- **`-XX:-DoEscapeAnalysis`**: 다섯 칸이 모두 16이다. EA가 없으면 이 중 어떤 할당도 사라지지 않는다.
+- **`callee` 인라인 금지**: `passToCallee`만 16으로 바뀐다. `callee`가 인라인되지 않으면 `p`는 다른 메서드에 넘기는 인자가 되고, 넘겨줄 진짜 객체가 있어야 한다. [인라이닝이 전부다](#인라이닝이-전부다)에서 자세히 다룬다.
+- **`-XX:-ReduceAllocationMerges`**: `merge`만 16으로 바뀐다. 분기에서 합쳐진 객체를 쪼개지 못하면 할당이 남는다. [EA가 포기하는 경우](#ea가-포기하는-경우)에서 그림과 함께 다룬다.
+- **`-XX:-EliminateAllocations`**: 가장 헷갈리는 줄이다. scalar replacement를 껐으니 전부 16이 될 것 같은데, `noEscape`와 `passToCallee`는 0이고 `loopCounter`와 `merge`만 16이다. 아래에서 따로 본다.
 
 ### `-XX:-EliminateAllocations`인데 왜 noEscape는 0일까
 
-`-XX:-EliminateAllocations`이면 `split_unique_types`도 scalar replacement도 돌지 않는다(`escape.cpp`의 `if (has_scalar_replaceable_candidates && EliminateAllocations)`). 그런데 `noEscape`는 여전히 0바이트다.
+먼저 이 옵션이 정말 scalar replacement를 끄는지 보자. `escape.cpp`에서 객체별 slice를 나누는 `split_unique_types`는 `if (has_scalar_replaceable_candidates && EliminateAllocations)` 안에서만 불린다. 옵션을 끄면 이 단계가 통째로 빠진다. 그런데도 `noEscape`는 0바이트다.
 
-fastdebug 빌드에서 `-XX:+PrintEliminateAllocations`로 보면 이유가 다르다.
+fastdebug 빌드에서 `-XX:+PrintEliminateAllocations`를 주면 할당이 어떤 이유로 지워졌는지 나온다.
 
 ```
 # 기본
@@ -219,11 +240,26 @@ NotUsed   27  Allocate  === ...
 (출력 없음)
 ```
 
-기본에서는 `Scalar`, 즉 scalar replacement로 지워졌다. `-XX:-EliminateAllocations`에서는 `NotUsed`로 지워졌다. `NotUsed`는 매크로 확장 단계(`PhaseMacroExpand::expand_allocate_common`)에서 "할당 결과를 쓰는 곳이 하나도 없으면 할당을 통째로 지운다"는 경로다. EA와는 다른 최적화다.
+C2가 할당을 지우는 길은 두 가지이고, 로그 첫 단어가 어느 길로 지워졌는지 알려 준다.
 
-생성 직후 쓴 필드를 바로 읽으면 IGVN이 그 load를 store한 값으로 바꾼다. 그러면 객체를 읽는 곳이 사라진다. 그런데 record의 필드는 final이라 생성자 끝에 메모리 배리어가 붙고, 이 배리어가 할당 결과를 붙잡고 있다. EA를 끄면 배리어가 남아서 할당이 지워지지 않는다. `-XX:-EliminateAllocations`에서도 EA 분석 자체와 `optimize_ideal_graph`는 돌기 때문에 배리어가 사라지고 그 결과 할당이 `NotUsed`가 된 것으로 보인다. 다만 이 부분은 그래프를 직접 열어 확인하지는 않았다.
+- **`Scalar`**: EA가 객체를 필드로 쪼갠 뒤 지웠다. 이 글에서 계속 다룬 scalar replacement다.
+- **`NotUsed`**: 할당 결과를 쓰는 곳이 하나도 남지 않아서 지웠다. 매크로 확장 단계(`PhaseMacroExpand::expand_allocate_common`)가 하는 정리이고, EA와는 다른 최적화다.
 
-반면 `loopCounter`는 루프를 돌며 필드를 고치기 때문에 load를 단순히 store 값으로 바꿀 수 없다. 이때는 진짜 scalar replacement가 있어야 할당이 사라진다. 객체별 slice를 나누고 필드를 루프 변수로 바꾸는 작업이다. 그래서 `-XX:-EliminateAllocations`에서 16바이트가 남는다.
+기본에서는 `Scalar`로, `-XX:-EliminateAllocations`에서는 `NotUsed`로 지워졌다. 그럼 `noEscape`의 할당은 어떻게 쓰는 곳이 없어졌을까. 순서대로 보면 이렇다.
+
+1. `new Point(i, i + 1)` 바로 뒤에서 `p.x()`와 `p.y()`를 읽는다. 방금 쓴 필드를 바로 읽는 모양이라 IGVN이 두 load를 store한 값 `i`와 `i + 1`로 바꾼다. 필드를 읽는 곳이 사라진다.
+2. 그래도 할당 결과를 붙잡고 있는 노드가 하나 남는다. `Point`는 record라서 필드가 final이고, C2는 final 필드를 쓴 생성자 끝에 메모리 배리어(`MemBarStoreStore`)를 넣는다. 이 배리어가 할당 결과를 입력으로 갖고 있어서 쓰는 곳이 0이 되지 않는다.
+3. `-XX:-EliminateAllocations`여도 EA 분석과 `optimize_ideal_graph`는 돈다. EA는 이 객체가 탈출하지 않으니 배리어가 필요 없다고 보고 걷어낸다.
+4. 이제 할당 결과를 쓰는 곳이 하나도 없다. 매크로 확장 단계가 이 할당을 `NotUsed`로 지운다.
+
+`-XX:-DoEscapeAnalysis`에서는 3번이 없다. 배리어가 남으니 할당도 지워지지 않고 16바이트가 된다. 다만 이 순서는 로그와 소스를 보고 추정한 것이고, 그래프를 직접 열어 확인하지는 않았다.
+
+`passToCallee`도 0인 건 `callee`가 인라인되기 때문이다. 인라인되면 `p.x() + p.y()`가 `passToCallee` 안으로 그대로 들어와 `noEscape`와 같은 모양이 되므로, 같은 길로 지워졌을 것이다.
+
+`loopCounter`와 `merge`는 1번에서 막힌다.
+
+- `loopCounter`는 루프를 돌 때마다 `c.value`를 읽고 고친다. 이번 반복에 읽는 값이 지난 반복에 쓴 값이라서 load를 store 하나의 값으로 바꿀 수 없다. 필드를 루프 변수로 바꾸려면 객체별 slice를 나누는 진짜 scalar replacement가 있어야 한다.
+- `merge`에서 `p.x()`가 읽는 객체는 분기에 따라 둘 중 하나라서, 어느 store의 값인지 하나로 정할 수 없다. 이 `Phi`를 쪼개는 `ReduceAllocationMerges`도 `split_unique_types` 안에서 동작하므로 `-XX:-EliminateAllocations`를 주면 같이 꺼진다.
 
 정리하면 **`-XX:-EliminateAllocations`는 EA를 끄는 옵션이 아니다.** EA 분석은 그대로 돌고 그 결과를 이용한 할당 제거만 꺼진다. C2 버그 리포트에서 `-XX:-EliminateAllocations`로는 증상이 사라지지 않고 `-XX:-DoEscapeAnalysis`로만 사라진다는 말이 나오는 이유다.
 

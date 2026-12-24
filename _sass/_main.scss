@@ -107,6 +107,12 @@ main.draft {
   border: 0 solid #e5e7eb;
 }
 
+/* 열이 6개 이상인 표는 좌우 패딩을 줄여 본문 폭 안에 들어오게 한다.
+   (예: C2 Escape Analysis 글의 옵션 × 메서드 할당량 표) */
+.post table:has(tr > :nth-child(6)) {
+  --content-table-cell-padding: 0.625em 0.6em;
+}
+
 .post table th {
   white-space: nowrap;
   font-weight: 600;
@@ -154,37 +160,24 @@ p > code {
   padding: 2px 4px;
   font-size: 0.9em;
   border-radius: 6px;
-  /* 인라인 코드는 한 덩어리로 보이게 줄바꿈하지 않는다. overflow-wrap: anywhere를 쓰면
-     -XX:+EliminateAllocations 같은 플래그가 '-' 뒤에서 끊겨 읽기 어렵다. */
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
-/* 줄바꿈을 다시 허용하는 경우. 줄이 나뉘어도 배경과 둥근 모서리가 조각마다 그려지게
-   clone을 준다.
-   - code.long-code: 40자가 넘는 인라인 코드(_plugins/long_inline_code.rb가 붙인다).
-     경로나 토큰처럼 본문 폭보다 길 수 있다.
-   - 모바일: 짧은 함수명도 본문 폭을 넘을 수 있다. */
-code.long-code {
-  white-space: normal;
-  overflow-wrap: anywhere;
+/* 본문 속 인라인 코드는 줄 끝까지 채운 뒤 그 자리에서 끊는다. 기본 규칙대로면
+   -XX:+EliminateAllocations 같은 플래그가 '-' 뒤에서만 끊겨 '-' 하나가 줄 끝에 덩그러니
+   남는다. 줄이 나뉘어도 배경과 둥근 모서리가 조각마다 그려지게 clone을 준다.
+   표 셀은 _plugins/table_wrapper.rb가 셀 폭을 따로 관리하므로 제외한다. */
+h1 > code,
+h2 > code,
+h3 > code,
+h4 > code,
+h5 > code,
+h6 > code,
+li > code,
+p > code {
+  word-break: break-all;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-}
-
-@media (max-width: 45rem) {
-  h1 > code,
-  h2 > code,
-  h3 > code,
-  h4 > code,
-  h5 > code,
-  h6 > code,
-  li > code,
-  p > code {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-  }
 }
 
 pre.mermaid {
