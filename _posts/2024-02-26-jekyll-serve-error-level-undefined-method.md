@@ -10,7 +10,7 @@ tags:
 - "루비"
 - "ruby"
 - "bundle"
-- "jekyll"
+- "Jekyll"
 - "level"
 - "fiber"
 - "NoMethodError"

@@ -11,7 +11,7 @@ categories:
 tags:
 - "계층 구조"
 - "page"
-- "jekyll"
+- "Jekyll"
 - "블로그"
 - "plugin"
 - "logseq"

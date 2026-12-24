@@ -7,6 +7,8 @@ tags: [컴파일러, Dragon Book, JVM, HotSpot, 스터디]
 date: 2026-05-11 18:00:00 +0900
 toc: true
 mermaid: true
+image:
+  path: "/assets/thumbnails/2026-05-11-컴파일러-ch1-introduction.jpg"
 ---
 
 ## 들어가며

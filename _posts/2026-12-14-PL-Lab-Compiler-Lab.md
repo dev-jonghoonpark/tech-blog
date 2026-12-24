@@ -5,6 +5,8 @@ description: "Sebesta의 Concepts of Programming Languages와 Dragon Book(Compil
 categories: ["스터디-컴파일러", "스터디-CS"]
 tags: [프로그래밍 언어론, 컴파일러, Sebesta, Dragon Book, 스터디]
 date: 2026-12-14 00:00:00 +0900
+image:
+  path: "/assets/thumbnails/2026-12-14-PL-Lab-Compiler-Lab.jpg"
 ---
 
 프로그래밍 언어론과 컴파일러를 공부하려고 학습 페이지를 두 개 만들어 두었다. 따로 두면 잊어버리기 쉬워서 블로그에도 연결해 둔다.

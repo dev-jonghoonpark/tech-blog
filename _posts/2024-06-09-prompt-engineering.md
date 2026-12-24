@@ -12,7 +12,7 @@ categories:
 tags:
 - "프롬프트 엔지니어링"
 - "프롬프트"
-- "k-devcon"
+- "K-DEVCON"
 - "데브콘"
 - "festa"
 - "행사"

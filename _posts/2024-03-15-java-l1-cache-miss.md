@@ -17,7 +17,7 @@ tags:
 - "Cache miss"
 - "캐시"
 - "캐시 미스"
-- "java"
+- "Java"
 - "optimization"
 - "hardware"
 - "Well-Grounded Java Developer"

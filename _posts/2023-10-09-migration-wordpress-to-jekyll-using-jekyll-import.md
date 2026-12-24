@@ -9,9 +9,9 @@ categories:
 - "블로그"
 tags:
 - "블로그"
-- "wordpress"
+- "WordPress"
 - "워드프레스"
-- "jekyll"
+- "Jekyll"
 - "지킬"
 - "마이그레이션"
 - "migration"

@@ -9,7 +9,7 @@ categories:
 - "스터디-자바"
 tags:
 - "자바"
-- "java"
+- "Java"
 - "protobuf"
 - "builder"
 - "null"
@@ -19,7 +19,7 @@ tags:
 - "NullPointerException"
 - "NPE"
 - "language"
-- "c++"
+- "C++"
 date: "2024-04-19 04:00:00 +0000"
 toc: true
 image:

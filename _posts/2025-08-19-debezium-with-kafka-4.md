@@ -18,8 +18,8 @@ tags:
   - "KRaft"
   - "DB"
   - "MySQL"
-  - "PODMAN"
-  - "DOCKER"
+  - "Podman"
+  - "Docker"
 date: "2025-08-19 13:30:00 +0000"
 toc: true
 image:

@@ -14,7 +14,7 @@ tags:
 - "TDD"
 - "agile"
 - "xp"
-- "refactoring"
+- "Refactoring"
 - "리펙터링"
 - "레드"
 - "그린"

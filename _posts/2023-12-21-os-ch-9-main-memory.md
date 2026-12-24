@@ -22,7 +22,7 @@ tags:
 - "베이스"
 - "base"
 - "리밋"
-- "limit"
+- "LIMIT"
 - "레지스터 register"
 - "재배치"
 - "relocation"

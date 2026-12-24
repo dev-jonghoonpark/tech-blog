@@ -10,7 +10,7 @@ categories:
 tags:
 - "안드로이드"
 - "Android"
-- "Github Action"
+- "GitHub Action"
 - "Sign APK"
 - "env"
 - "workflow"

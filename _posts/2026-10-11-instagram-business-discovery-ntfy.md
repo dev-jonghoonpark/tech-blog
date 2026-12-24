@@ -14,6 +14,8 @@ tags:
   - "크롤링"
 date: "2026-10-11 15:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-10-11-instagram-business-discovery-ntfy.jpg"
 ---
 
 ## 들어가며

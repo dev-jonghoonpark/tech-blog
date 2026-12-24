@@ -12,6 +12,8 @@ tags:
   - "HotSpot"
 date: "2026-05-23 15:30:00"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-05-23-openjdk-metropolis-dissolution.jpg"
 ---
 
 지금까지 [JVMCI 제거](/2026/05/23/jdk-8382582-remove-jvmci)와 [Project Galahad의 해산](/2026/05/23/openjdk-galahad-dissolution)을 정리하면서, 둘 다 그 배경에 **"Galahad·Graal·Metropolis 프로젝트가 모두 종료되어 JVMCI를 쓸 사람이 본류에 남지 않았다"** 는 [JDK-8385105](https://bugs.openjdk.org/browse/JDK-8385105) CSR의 한 줄을 인용했다.

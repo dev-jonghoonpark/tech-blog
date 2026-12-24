@@ -5,7 +5,7 @@ description: "Podman과 Nginx를 활용하여 Blue-Green 무중단 배포를 구
 categories:
   - "개발"
 tags:
-  - "podman"
+  - "Podman"
   - "blue-green"
   - "deploy"
   - "nginx"
@@ -13,6 +13,8 @@ tags:
   - "무중단 배포"
 date: "2026-03-23 02:30:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-03-23-blue-green-deployment-with-podman.jpg"
 ---
 
 ## 배경

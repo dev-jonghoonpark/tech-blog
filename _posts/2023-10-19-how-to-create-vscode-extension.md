@@ -19,8 +19,8 @@ tags:
 - "확장 프로그램"
 - "테스트 코드"
 - "mocha"
-- "tdd"
-- "bdd"
+- "TDD"
+- "BDD"
 date: "2023-10-19 11:40:00 +0000"
 toc: true
 image:

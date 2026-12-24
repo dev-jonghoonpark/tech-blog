@@ -11,9 +11,11 @@ tags:
   - "esm-apps"
   - "Livepatch"
   - "보안"
-  - "podman"
+  - "Podman"
 date: "2026-11-23 00:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-11-23-ubuntu-pro.jpg"
 ---
 
 집에서 돌리는 Ubuntu 24.04 서버의 보안 설정을 점검하다가 Ubuntu Pro를 알게 됐다. 이름만 보고 기업용 유료 구독이라고 생각해서 지나쳐 왔는데, 개인은 무료로 쓸 수 있고 내 서버에는 꽤 의미가 있었다.

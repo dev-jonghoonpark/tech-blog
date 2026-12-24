@@ -19,12 +19,12 @@ tags:
 - "Kubernetes"
 - "K8s"
 - "ingress"
-- "service"
+- "Service"
 - "deploy"
 - "node"
 - "node group"
 - "fargate"
-- "container"
+- "Container"
 date: "2023-11-09 13:30:00 +0000"
 toc: true
 image:

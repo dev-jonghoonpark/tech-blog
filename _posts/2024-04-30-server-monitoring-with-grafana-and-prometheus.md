@@ -12,7 +12,7 @@ tags:
 - "그라파나"
 - "Prometheus"
 - "프로메테우스"
-- "docker"
+- "Docker"
 - "도커"
 - "호스트"
 - "host"

@@ -18,6 +18,8 @@ tags:
   - "RAG"
 date: "2025-10-26 00:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2025-10-26-contributing-to-spring-ai.jpg"
 ---
 
 발표 했던 내용을 정리해보면 좋겠다 싶어 AI로 내용을 정리하여 기록으로 남깁니다. AI로 정리하여 일부 내용은 발표했던 내용과 다를 수 있고, 오류가 있을 수 있습니다.

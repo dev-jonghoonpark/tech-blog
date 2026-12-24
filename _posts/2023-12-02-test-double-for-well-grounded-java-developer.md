@@ -15,7 +15,7 @@ tags:
 - "dummy"
 - "stub"
 - "fake"
-- "mock"
+- "Mock"
 - "더미"
 - "스텁"
 - "페이크"

@@ -9,8 +9,8 @@ categories:
 - "스터디-자바"
 - "개발"
 tags:
-- "java"
-- "gradle"
+- "Java"
+- "Gradle"
 - "plugin"
 - "api"
 - "published api"

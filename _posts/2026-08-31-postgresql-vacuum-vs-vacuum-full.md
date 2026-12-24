@@ -15,6 +15,8 @@ tags:
   - "InnoDB"
 date: "2026-08-31 01:40:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-08-31-postgresql-vacuum-vs-vacuum-full.jpg"
 ---
 
 ## 들어가며

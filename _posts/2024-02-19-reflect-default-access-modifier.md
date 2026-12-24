@@ -7,7 +7,7 @@ description: "Java의 default access modifier로 인해 OauthService 객체 생�
 categories:
 - "개발"
 tags:
-- "java"
+- "Java"
 - "자바"
 - "접근 제어자"
 - "access modifier"

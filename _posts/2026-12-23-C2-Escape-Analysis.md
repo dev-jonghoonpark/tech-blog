@@ -13,6 +13,8 @@ tags:
   - "JIT"
 date: "2026-12-23 00:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-12-23-C2-Escape-Analysis.jpg"
 ---
 
 C2 버그 리포트를 읽다 보면 "EA"라는 말이 자주 나온다. 워크어라운드로 `-XX:-DoEscapeAnalysis`가 붙어 있는 경우도 많다. Escape Analysis, 우리말로 탈출 분석이다. 이름은 자주 봤지만 정확히 무엇을 하는지 정리해 본 적이 없어서 HotSpot 코드와 실험으로 확인해 봤다.

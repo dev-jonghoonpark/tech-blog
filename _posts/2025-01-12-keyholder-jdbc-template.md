@@ -15,7 +15,7 @@ tags:
 - "Spring JDBC"
 - "Data"
 - "Database"
-- "Mysql"
+- "MySQL"
 - "H2"
 - "PreparedStatement"
 - "Keyholder"

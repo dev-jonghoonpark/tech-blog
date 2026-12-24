@@ -7,6 +7,8 @@ tags: [컴파일러, Dragon Book, 파싱, CFG, 스터디]
 date: 2026-05-17 18:00:00 +0900
 toc: true
 mermaid: true
+image:
+  path: "/assets/thumbnails/2026-05-17-컴파일러-ch2-a-simple-syntax-directed-translator.jpg"
 ---
 
 ## 들어가며

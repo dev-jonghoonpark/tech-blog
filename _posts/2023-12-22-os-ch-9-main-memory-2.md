@@ -19,7 +19,7 @@ tags:
 - "TLB"
 - "fragmentation"
 - "compaction"
-- "paging"
+- "PAGING"
 - "frame"
 - "page"
 - "TLB"

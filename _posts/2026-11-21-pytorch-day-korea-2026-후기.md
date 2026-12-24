@@ -18,6 +18,8 @@ tags:
   - "MoE"
 date: "2026-11-21 21:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-11-21-pytorch-day-korea-2026-후기.jpg"
 ---
 
 2026년 11월 21일(토) 서울에서 열린 [PyTorch Day Korea 2026](https://pytorchday.kr/)에 다녀왔다.

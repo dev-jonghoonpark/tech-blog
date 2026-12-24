@@ -8,10 +8,10 @@ description: "Java에서 힙 메모리를 32GB 이상으로 설정하지 않는 
 categories:
 - "스터디-자바"
 tags:
-- "java"
-- "jvm"
-- "hotspot"
-- "openjdk"
+- "Java"
+- "JVM"
+- "HotSpot"
+- "OpenJDK"
 - "oop"
 - "compressed oop"
 - "mark"

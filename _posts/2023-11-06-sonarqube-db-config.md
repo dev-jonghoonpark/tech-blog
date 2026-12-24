@@ -9,7 +9,7 @@ categories:
 - "개발"
 - "스터디-테스트"
 tags:
-- "Sonarqube"
+- "SonarQube"
 - "소나큐브"
 - "PostgreSQL DB"
 - "데이터베이스"

@@ -7,9 +7,9 @@ description: "Next.js 프로젝트를 GitHub Action을 이용해 GitHub Pages에
 categories:
 - "개발"
 tags:
-- "github"
-- "github action"
-- "github pages"
+- "GitHub"
+- "GitHub Action"
+- "GitHub Pages"
 - "pnpm"
 - "배포"
 - "deploy"
@@ -17,7 +17,7 @@ tags:
 - "호스팅"
 - "nextjs"
 - "next"
-- "react"
+- "React"
 date: "2024-10-29 14:59:59 +0000"
 toc: true
 image:

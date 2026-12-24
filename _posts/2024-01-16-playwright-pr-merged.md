@@ -8,11 +8,11 @@ description: "Playwright에 올린 PR이 머지되었으며, 이를 기록하기
 categories:
 - "개발"
 tags:
-- "github"
-- "pr"
+- "GitHub"
+- "PR"
 - "pull requests"
 - "contribute"
-- "playwright"
+- "Playwright"
 date: "2024-01-16 14:00:00 +0000"
 toc: true
 image:

@@ -9,9 +9,9 @@ description:
 categories:
   - "스터디-데이터베이스"
 tags:
-  - "DATABASE"
+  - "Database"
   - "SQL"
-  - "Join"
+  - "JOIN"
   - "Join Performance"
   - "Performance"
   - "Nested Loop Join"

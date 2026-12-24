@@ -12,7 +12,7 @@ tags:
 - "real mysql"
 - "lock"
 - "transaction"
-- "jpa"
+- "JPA"
 - "optimistic"
 - "pessimistic"
 date: "2024-09-13 10:30:00 +0000"

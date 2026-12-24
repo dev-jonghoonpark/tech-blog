@@ -10,13 +10,13 @@ categories:
 - "스터디-자바"
 tags:
 - "자바"
-- "java"
+- "Java"
 - "asm"
 - "bytecode"
 - "class"
 - "classpath"
 - "classfile"
-- "optimize"
+- "Optimize"
 date: "2024-04-09 12:30:00 +0000"
 toc: true
 image:

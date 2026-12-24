@@ -13,6 +13,8 @@ tags:
   - "DKIM"
 date: "2026-10-27 12:00:00 +0900"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-10-27-gmail-one-click-unsubscribe.jpg"
 ---
 
 ## 들어가며

@@ -36,6 +36,8 @@ module Jekyll
         site.pages << TagPage.new(site, site.source, tag, posts.size, related[tag], posts_by_tag)
       end
 
+      redirect_old_tags(site, posts_by_tag)
+
       groups = entries.group_by { |e| e['group'] }
       site.data['tag_index'] = {
         'total_tags' => entries.size,
@@ -66,6 +68,19 @@ module Jekyll
     end
 
     private
+
+    # 표기를 통일하며 없앤 태그(_data/tag_aliases.yml)의 옛 주소를 새 태그 페이지로 넘긴다.
+    # 대소문자만 다른 주소라, 대소문자를 구분하지 않는 파일 시스템(macOS 기본값 등)에서는
+    # 새 태그 페이지를 덮어쓰게 되므로 만들지 않는다. (배포 빌드는 Linux라 만들어진다.)
+    def redirect_old_tags(site, posts_by_tag)
+      return if File.exist?(__FILE__.swapcase)
+
+      (site.data['tag_aliases'] || {}).each do |old, new|
+        next if posts_by_tag.key?(old.to_s) || !posts_by_tag.key?(new.to_s)
+
+        site.pages << TagRedirectPage.new(site, old.to_s, self.class.tag_url(new.to_s))
+      end
+    end
 
     # 같은 글에 함께 붙은 횟수가 많은 태그를 관련 태그로 본다.
     def related_tags(site)
@@ -102,6 +117,28 @@ module Jekyll
       else
         self.data['sitemap'] = true
       end
+    end
+  end
+
+  class TagRedirectPage < PageWithoutAFile
+    def initialize(site, old_tag, target)
+      super(site, site.source, File.join('tag', old_tag), 'index.html')
+      self.data['layout'] = nil
+      self.data['sitemap'] = false
+      self.content = <<~HTML
+        <!doctype html>
+        <html lang="ko">
+        <head>
+        <meta charset="utf-8">
+        <title>#{target} 로 이동</title>
+        <link rel="canonical" href="#{site.config['url']}#{target}">
+        <meta name="robots" content="noindex">
+        <meta http-equiv="refresh" content="0; url=#{target}">
+        <script>location.replace("#{target}");</script>
+        </head>
+        <body><a href="#{target}">태그 페이지로 이동</a></body>
+        </html>
+      HTML
     end
   end
 end

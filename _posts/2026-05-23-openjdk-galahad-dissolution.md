@@ -12,6 +12,8 @@ tags:
   - "Leyden"
 date: "2026-05-23 15:00:00"
 toc: true
+image:
+  path: "/assets/thumbnails/2026-05-23-openjdk-galahad-dissolution.jpg"
 ---
 
 [지난 글](/2026/05/23/jdk-8382582-remove-jvmci)에서 JVMCI 제거 동향을 정리하면서, 그 결정의 가장 큰 배경 중 하나로 **Project Galahad의 해산**을 언급했다. 이번 글에서는 그 해산 자체를 더 깊이 들여다본다.
