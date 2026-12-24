@@ -2,12 +2,24 @@ site: jonghoonpark
 url: https://jonghoonpark.com
 title: 박종훈 기술블로그
 description: 공부하고 경험한 것을 기록합니다.
+locale: ko_KR
 author:
   name: 박종훈
+  alternate_name: Jonghoon Park
+  job_title: Software Engineer
+  description: 소프트웨어 엔지니어. OpenJDK Author로 HotSpot C2 컴파일러에 기여하고 있으며, Spring AI 컨트리뷰터이자 K-DEVCON 커뮤니티 운영자입니다.
+  knows_about:
+    - OpenJDK
+    - HotSpot JVM
+    - C2 JIT 컴파일러
+    - Java
+    - Spring AI
+    - 소프트웨어 테스트
+    - 시스템 디자인
   email: dev@jonghoonpark.com
   linkedin: https://www.linkedin.com/in/dev-jonghoonpark
   url: https://jonghoonpark.com
-logo: /favicon.png
+logo: /assets/icons/icons-512.png
 permalink: pretty
 timezone: Asia/Seoul
 
@@ -80,10 +92,6 @@ defaults:
     values:
       sitemap: false
   - scope:
-      path: "category/**"
-    values:
-      sitemap: false
-  - scope:
       path: "page*/"
     values:
       sitemap: false
@@ -97,6 +105,7 @@ social:
   links:
     - https://www.linkedin.com/in/dev-jonghoonpark
     - https://github.com/dev-jonghoonpark
+    - https://openjdk.org/census#jonghoonpark
 
 paginate: 20
 paginate_path: "/page:num/"

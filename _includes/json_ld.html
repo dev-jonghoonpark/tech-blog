@@ -1,0 +1,119 @@
+{% comment %}
+구조화 데이터(JSON-LD). 사이트·저자를 @id로 한 번 정의하고 글·페이지가 그것을 참조한다.
+검색엔진과 AI 답변 엔진이 "누가, 언제 쓰고 고친, 무엇에 관한 글인지"를 읽는 곳이다.
+태그 페이지의 CollectionPage는 _layouts/tag.html, tags.html에 따로 있다.
+{% endcomment %}
+{% unless page.draft %}
+{% assign page_url = page.url | absolute_url %}
+{% assign person_id = site.url | append: "/about#person" %}
+{% assign website_id = site.url | append: "/#website" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ website_id | jsonify }},
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "alternateName": ["Jonghoon Park Tech Blog", "jonghoonpark.com"],
+      "description": {{ site.description | jsonify }},
+      "inLanguage": "ko",
+      "publisher": { "@id": {{ person_id | jsonify }} }
+    },
+    {
+      "@type": "Person",
+      "@id": {{ person_id | jsonify }},
+      "name": {{ site.author.name | jsonify }},
+      "alternateName": {{ site.author.alternate_name | jsonify }},
+      "url": "{{ site.url }}/about",
+      "image": "{{ site.url }}{{ site.logo }}",
+      "jobTitle": {{ site.author.job_title | jsonify }},
+      "description": {{ site.author.description | jsonify }},
+      "knowsAbout": {{ site.author.knows_about | jsonify }},
+      "sameAs": {{ site.social.links | jsonify }}
+    }{% if page.layout == 'post' %},
+    {
+      "@type": "BlogPosting",
+      "@id": {{ page_url | append: "#article" | jsonify }},
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page_url | jsonify }} },
+      "url": {{ page_url | jsonify }},
+      "headline": {{ page.title | jsonify }},
+      "description": {{ page.description | default: page.excerpt | strip_html | normalize_whitespace | jsonify }},
+      {% if page.image %}"image": {{ page.image.path | default: page.image | absolute_url | jsonify }},{% endif %}
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+      "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+      "inLanguage": {{ page.lang | default: "ko" | jsonify }},
+      {% if page.categories.size > 0 %}"articleSection": {{ page.categories | first | jsonify }},{% endif %}
+      {% if page.tags.size > 0 %}"keywords": {{ page.tags | jsonify }},{% endif %}
+      "wordCount": {{ content | strip_html | number_of_words: "auto" }},
+      "author": { "@id": {{ person_id | jsonify }} },
+      "publisher": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@id": {{ website_id | jsonify }} }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        {% if page.categories.size > 0 %}
+        { "@type": "ListItem", "position": 2, "name": {{ page.categories | first | jsonify }}, "item": {{ page.categories | first | prepend: "/category/" | append: "/" | absolute_url | jsonify }} },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
+        {% else %}
+        { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }} }
+        {% endif %}
+      ]
+    }{% elsif page.layout == 'category' %},
+    {
+      "@type": "CollectionPage",
+      "@id": {{ page_url | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page.title | append: " 카테고리" | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "inLanguage": "ko",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ site.categories[page.title].size }},
+        "itemListElement": [
+          {% for post in site.categories[page.title] limit: 30 %}
+          { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ post.url | absolute_url | jsonify }}, "name": {{ post.title | jsonify }} }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Categories", "item": "{{ site.url }}/categories" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }} }
+      ]
+    }{% elsif page.url == '/about' %},
+    {
+      "@type": "ProfilePage",
+      "@id": {{ page_url | jsonify }},
+      "url": {{ page_url | jsonify }},
+      "name": {{ page.title | jsonify }},
+      "inLanguage": "ko",
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "mainEntity": { "@id": {{ person_id | jsonify }} }
+    }{% elsif page.url == '/' %},
+    {
+      "@type": "Blog",
+      "@id": "{{ site.url }}/#blog",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | jsonify }},
+      "description": {{ page.description | default: site.description | jsonify }},
+      "inLanguage": "ko",
+      "author": { "@id": {{ person_id | jsonify }} },
+      "isPartOf": { "@id": {{ website_id | jsonify }} },
+      "blogPost": [
+        {% for post in site.posts limit: 10 %}
+        { "@type": "BlogPosting", "headline": {{ post.title | jsonify }}, "url": {{ post.url | absolute_url | jsonify }}, "datePublished": {{ post.date | date_to_xmlschema | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>
+{% endunless %}

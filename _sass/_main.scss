@@ -132,8 +132,7 @@ main.draft {
   margin: 0;
 }
 
-.meta time {
-  display: block;
+.meta .dates {
   margin-bottom: 0.5rem;
 }
 
@@ -366,6 +365,13 @@ main {
   max-width: 60rem;
   padding-left: 12rem;
   font-size: 24px;
+}
+
+.title h1 {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
 }
 
 .title a {
