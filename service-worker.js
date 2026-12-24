@@ -32,16 +32,16 @@ workbox.routing.registerRoute(
   new workbox.strategies.NetworkOnly({ fetchOptions: { cache: 'no-store' } })
 );
 
-// use `NetworkFirst` strategy for root page
+// 페이지 이동은 항상 네트워크를 먼저 본다. (오프라인일 때만 이전에 방문한 캐시를 쓴다)
+// HTML을 precache하면 새 글을 올려도 재방문자에게 이전 목록이 보이므로,
+// _config.yml의 pwa.precache_glob_patterns에 HTML을 넣지 않는다.
+// no-cache: GitHub Pages의 max-age=600 때문에 브라우저 HTTP 캐시가 쓰이지 않도록 매번 재검증한다.
 workbox.routing.registerRoute(
-  /^\/$/,
-  new workbox.strategies.NetworkFirst()
-);
-
-// use `NetworkFirst` strategy for html
-workbox.routing.registerRoute(
-  /\.html$/,
-  new workbox.strategies.NetworkFirst()
+  ({ event }) => event.request.mode === 'navigate',
+  new workbox.strategies.NetworkFirst({
+    fetchOptions: { cache: 'no-cache' },
+    plugins: [new workbox.cacheableResponse.Plugin({ statuses: [200] })]
+  })
 );
 
 // use `NetworkFirst` strategy for css and js

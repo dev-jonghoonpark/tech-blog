@@ -39,6 +39,15 @@ plugins:
   - jekyll-sitemap
   - jekyll-pwa-plugin
 
+# 서비스 워커가 설치될 때 미리 받아 둘 파일.
+# HTML은 넣지 않는다. precache는 cache-first라서 재방문자에게 이전 글 목록이 보이게 된다.
+pwa:
+  precache_glob_patterns:
+    - "assets/css/**/*.css"
+    - "assets/js/**/*.js"
+    - "assets/icons/*.svg"
+    - "search.js"
+
 toc:
   ordered_list: true
 

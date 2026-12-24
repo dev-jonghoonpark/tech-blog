@@ -48,13 +48,13 @@ jobs:
         env:
           JEKYLL_ENV: production
 
-      - name: move index.html to /page1/index.html
+      # 예전에는 /가 /page1/로 리다이렉트됐다. 기존 링크와, 그 리다이렉트를 아직 서비스 워커
+      # 캐시에 갖고 있는 방문자를 위해 /page1/에도 같은 목록을 둔다. (canonical은 /)
+      # /page1/을 /로 리다이렉트하면 그 방문자들은 무한 리다이렉트에 빠지므로 복사본이어야 한다.
+      - name: copy index.html to /page1/index.html
         run: |
           mkdir -p ./_site/page1
-          mv ./_site/index.html ./_site/page1/index.html
-          sed -i 's|rel="canonical" href="https://jonghoonpark.com/"|rel="canonical" href="https://jonghoonpark.com/page1/"|g' ./_site/page1/index.html
-          sed -i 's|"og:url" content="https://jonghoonpark.com/"|"og:url" content="https://jonghoonpark.com/page1/"|g' ./_site/page1/index.html
-          mv ./_site/redirect.html ./_site/index.html
+          cp ./_site/index.html ./_site/page1/index.html
 
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
