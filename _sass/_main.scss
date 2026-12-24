@@ -154,7 +154,37 @@ p > code {
   padding: 2px 4px;
   font-size: 0.9em;
   border-radius: 6px;
+  /* 인라인 코드는 한 덩어리로 보이게 줄바꿈하지 않는다. overflow-wrap: anywhere를 쓰면
+     -XX:+EliminateAllocations 같은 플래그가 '-' 뒤에서 끊겨 읽기 어렵다. */
+  white-space: nowrap;
+}
+
+/* 줄바꿈을 다시 허용하는 경우. 줄이 나뉘어도 배경과 둥근 모서리가 조각마다 그려지게
+   clone을 준다.
+   - code.long-code: 40자가 넘는 인라인 코드(_plugins/long_inline_code.rb가 붙인다).
+     경로나 토큰처럼 본문 폭보다 길 수 있다.
+   - 모바일: 짧은 함수명도 본문 폭을 넘을 수 있다. */
+code.long-code {
+  white-space: normal;
   overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 45rem) {
+  h1 > code,
+  h2 > code,
+  h3 > code,
+  h4 > code,
+  h5 > code,
+  h6 > code,
+  li > code,
+  p > code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 }
 
 pre.mermaid {
