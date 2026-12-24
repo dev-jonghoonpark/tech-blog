@@ -563,6 +563,20 @@ figcaption {
   font-size: smaller;
 }
 
+// 글 읽기 진행률 막대. 폭은 _includes/post_section.html의 스크립트가 scaleX로 바꾼다
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5; // 모바일 메뉴(10)보다 아래
+  width: 100%;
+  height: 3px;
+  background-color: #111;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
 @media print {
   .no-print,
   .no-print * {

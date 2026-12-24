@@ -21,6 +21,31 @@
     {% endunless %}
   </div>
 
+  {% comment %} 읽기 진행률 막대. 본문(.content) 끝이 화면에 들어오면 100%가 된다. HTML 압축으로 줄바꿈이 사라지므로 스크립트에 한 줄 주석(//)을 쓰지 않는다. {% endcomment %}
+  <div class="reading-progress no-print" aria-hidden="true"></div>
+  <script>
+    (function () {
+      var bar = document.querySelector(".reading-progress");
+      var content = document.querySelector(".post .content");
+      var queued = false;
+      function update() {
+        queued = false;
+        var end = content.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+        var progress = end > 0 ? Math.min(Math.max(window.scrollY / end, 0), 1) : 0;
+        bar.style.transform = "scaleX(" + progress + ")";
+      }
+      function request() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+      }
+      window.addEventListener("scroll", request, { passive: true });
+      window.addEventListener("resize", request);
+      if (window.ResizeObserver) new ResizeObserver(request).observe(content);
+      update();
+    })();
+  </script>
+
   {% if page.mermaid %}
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
