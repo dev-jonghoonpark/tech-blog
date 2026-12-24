@@ -25,6 +25,9 @@ body {
   line-height: 1.7;
   font-size: 1rem;
   color: rgb(22, 23, 26);
+  // 한글이 단어 중간에서 끊기지 않게 하고, 한 줄보다 긴 단어만 끊는다
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 nav ul {
@@ -35,6 +38,24 @@ a {
   color: #000;
   text-decoration-skip-ink: auto;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  header a:hover,
+  .title a:hover,
+  .toc a:hover,
+  .categories li a:hover,
+  .posts > ul:not(.tag-chips) a:hover {
+    text-decoration: underline;
+  }
 }
 
 pre {
@@ -57,7 +78,8 @@ main.draft {
 .post .draft-notice {
   margin: 0 0 1rem 0;
   padding: 0.5rem 0.75rem;
-  border-left: 4px solid #d69e2e;
+  border: 1px solid #f0d9a8;
+  border-radius: var(--radius-box);
   background-color: #fffaf0;
   font-size: 0.9rem;
 }
@@ -75,22 +97,29 @@ main.draft {
 }
 
 .post table {
-  border: 1px solid grey;
   border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 .post table td,
 .post table th {
-  border: 1px solid grey;
-  padding: 0.5rem 1rem;
+  border: 0 solid #e5e7eb;
 }
 
 .post table th {
   white-space: nowrap;
+  font-weight: 600;
+  // 배경색은 자식에게 상속되어(맨 위의 * 규칙) 겹쳐 보이므로 배경 이미지로 칠한다
+  background-image: linear-gradient(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
 }
 
 .meta {
-  margin: 2rem 0;
+  margin: 3rem 0 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.9375rem;
+  color: #6b7280;
 }
 
 .meta p {
@@ -118,9 +147,12 @@ h4 > code,
 h5 > code,
 h6 > code,
 li > code,
+td > code,
+th > code,
 p > code {
   background-color: #818b981f;
   padding: 2px 4px;
+  font-size: 0.9em;
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
@@ -140,6 +172,7 @@ pre code {
 pre {
   padding: 1rem;
   overflow-x: auto;
+  border-radius: var(--radius-box);
 }
 
 img {
@@ -184,9 +217,24 @@ section {
 }
 
 blockquote {
-  border-left: 5px solid #ececec;
+  position: relative;
+  border-radius: var(--radius-box);
+  background-color: #f7f7f8;
+  color: #4b5563;
   padding-left: 1rem;
   margin: 1rem 0;
+}
+
+// 왼쪽 막대. border-left는 모서리를 둥글게 하면 휘어 보여서 따로 그린다
+blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  top: 0.875rem;
+  bottom: 0.875rem;
+  width: 3px;
+  border-radius: 999px;
+  background-color: #d1d5db;
 }
 
 h1,
@@ -204,7 +252,7 @@ section h1:first-child {
   font-weight: 800;
   margin-top: 0;
   margin-bottom: 0.5em;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 strong,
@@ -251,6 +299,8 @@ header ul {
   padding-left: 1rem;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  color: #6b7280;
 }
 
 .pagination {
@@ -311,6 +361,11 @@ main {
 
 .post iframe {
   max-width: 100%;
+  border-radius: var(--radius-media);
+}
+
+.post img {
+  border-radius: var(--radius-media);
 }
 
 .mobile {
@@ -324,6 +379,8 @@ main {
     &.active {
       display: block;
       position: fixed;
+      z-index: 10;
+      overflow-y: auto;
       left: 0;
       top: 0;
       background: #ffffff;
@@ -346,6 +403,27 @@ main {
   }
   .logo {
     padding-bottom: 1rem;
+  }
+
+  // 제목이 잘리지 않게 줄바꿈하고 날짜는 아래 줄로 내린다
+  .posts > ul:not(.tag-chips) li {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 0.875rem;
+
+    a {
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    time {
+      padding-left: 0;
+      font-size: 0.8125rem;
+    }
+  }
+
+  section h1:first-child {
+    font-size: 1.625rem;
   }
 
   .photos ul {
@@ -389,9 +467,30 @@ section {
 }
 
 section.post .toc {
-  border: 1px solid #ccc;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-box);
+  padding: 0.75rem 1.25rem;
   font-size: 15px;
   margin: 1rem 0 1.5rem;
+
+  // 제목에 이미 번호를 붙인 글이 많아 "1. 1. 제목"처럼 겹치므로 목차 번호는 숨긴다
+  ol {
+    list-style: none;
+    margin-left: 0;
+  }
+
+  ol ol {
+    margin-left: 1rem;
+  }
+
+  ol ol a {
+    color: #6b7280;
+  }
+
+  // 소제목이 없는 글에서 빈 상자가 보이지 않게 한다
+  &:not(:has(li)) {
+    display: none;
+  }
 }
 
 section.post .toc a {
@@ -399,8 +498,35 @@ section.post .toc a {
 }
 
 section.post .table-wrapper {
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.25rem 0 1.5rem;
   overflow-x: auto;
-  padding-bottom: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-box);
+  // 옆으로 더 볼 내용이 있는 쪽 가장자리에만 그림자가 보인다
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0)) left / 0.75rem 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0)) right / 0.75rem 100% no-repeat scroll;
+
+  table {
+    margin: 0;
+  }
+
+  // cell-* 클래스는 _plugins/table_wrapper.rb가 글자 길이에 따라 붙인다
+  .cell-short {
+    white-space: nowrap;
+  }
+
+  .cell-medium {
+    min-width: 9rem;
+  }
+
+  .cell-long {
+    min-width: 13rem;
+  }
 }
 
 figcaption {
@@ -416,13 +542,13 @@ figcaption {
 
 .content {
   --content-heading-weight: var(--weight-extrabold);
-  --content-heading-line-height: 1.125;
+  --content-heading-line-height: 1.35;
   --content-block-margin-bottom: 1em;
-  --content-blockquote-padding: 0.5em 1.5em;
-  --content-pre-padding: 1.25em 1.5em;
+  --content-blockquote-padding: 0.75em 1.25em 0.75em 1.75em;
+  --content-pre-padding: 1em 1.25em;
   --content-table-cell-border-width: 0 0 1px;
-  --content-table-cell-padding: 0.5em 0.75em;
-  --content-table-head-cell-border-width: 0 0 2px;
+  --content-table-cell-padding: 0.625em 1em;
+  --content-table-head-cell-border-width: 0 0 1px;
   --content-table-body-last-row-cell-border-bottom-width: 0;
   --content-table-foot-cell-border-width: 2px 0 0;
   // 긴 경로·URL 같은 끊을 곳 없는 문자열이 모바일에서 화면 밖으로 넘치지 않게 한다
@@ -515,6 +641,11 @@ figcaption {
 .content ul:not(:first-child) {
   margin-top: 1em;
 }
+.content li > ul:not(:first-child),
+.content li > ol:not(:first-child) {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
 .content ul ul {
   list-style-type: circle;
   margin-bottom: 0.25em;
@@ -597,10 +728,35 @@ figcaption {
 }
 
 :root {
+  --radius-box: 12px; // 표, 코드 블록, 목차, 인용문 같은 상자
+  --radius-media: 10px; // 이미지, 임베드
   --weight-light: 300;
   --weight-normal: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
   --weight-extrabold: 800;
+}
+
+// .content의 기본 크기를 덮어써야 하므로 파일 끝에 둔다
+@media screen and (max-width: 45rem) {
+  .content {
+    --content-table-cell-padding: 0.5em 0.75em;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+    h2 {
+      font-size: 1.375rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+    }
+    h4 {
+      font-size: 1.0625rem;
+    }
+    pre {
+      font-size: 0.875rem;
+    }
+  }
 }

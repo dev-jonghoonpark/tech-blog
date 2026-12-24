@@ -10,15 +10,19 @@ sitemap: false
 	}
 
 	input[type=text] {
-		font-size: normal;
 	    outline: none;
-	    padding: 1rem;
-		background: rgb(236, 237, 238);
+	    padding: 0.6rem 0.9rem;
+		background: #fff;
 	    width: 100%;
 		-webkit-appearance: none;
 		font-family: inherit;
 		font-size: 100%;
-		border: none;
+		border: 1px solid #d1d5db;
+		border-radius: var(--radius-box);
+	}
+	input[type=text]:focus {
+		border-color: #111;
+		box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 	}
 	#results-container {
 		margin: .5rem 0;
