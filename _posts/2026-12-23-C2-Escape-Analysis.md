@@ -77,7 +77,7 @@ typedef enum {
 
 ## 어떻게 판단하나: connection graph
 
-C2의 EA는 1999년 OOPSLA 논문 Choi et al., "Escape Analysis for Java"의 알고리즘을 C2에 맞게 옮긴 것이다. `escape.hpp` 맨 위 주석에 그렇게 적혀 있다. 논문의 flow-insensitive 분석, 즉 코드 실행 순서는 보지 않고 어디서 어디로 참조가 흐를 수 있는지만 보는 방식을 구현했다.
+C2의 EA는 1999년 OOPSLA 논문 Choi et al., ["Escape Analysis for Java"](https://doi.org/10.1145/320384.320386)의 알고리즘을 C2에 맞게 옮긴 것이다. `escape.hpp` 맨 위 주석에 그렇게 적혀 있다. 논문의 flow-insensitive 분석, 즉 코드 실행 순서는 보지 않고 어디서 어디로 참조가 흐를 수 있는지만 보는 방식을 구현했다.
 
 논문 내용은 [자바 탈출 분석 정리](https://dev-jonghoonpark.github.io/public/2184a023-99b7-42d0-a033-5b1d9f403fb6/)에 따로 정리해 두었다. 연결 그래프, 탈출 상태 격자, 메서드 간 요약, 스택 할당과 lock 제거를 다룬다.
 
@@ -334,7 +334,7 @@ EA 자체는 단순한 질문 하나에서 출발한다. "이 객체, 밖으로 
 
 ## 참고
 
-- Jong-Deok Choi et al., "Escape Analysis for Java", OOPSLA 1999
+- Jong-Deok Choi et al., ["Escape Analysis for Java"](https://doi.org/10.1145/320384.320386), OOPSLA 1999
   - 정리: [자바 탈출 분석 정리](https://dev-jonghoonpark.github.io/public/2184a023-99b7-42d0-a033-5b1d9f403fb6/)
 - `src/hotspot/share/opto/escape.hpp`, `escape.cpp`: C2 EA 구현 (`ConnectionGraph`)
 - `src/hotspot/share/opto/macro.cpp`: 할당/lock 제거 (`PhaseMacroExpand`)
